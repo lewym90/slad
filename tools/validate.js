@@ -79,7 +79,8 @@ for (const [f, c] of runs) {
   const pz = new Map(c.puzzles.map(p => [p.id, p]));
   if (ev.size !== c.evidence.length) E('powtórzone ID dowodów');
   const sh = new Map(); c.people.forEach(p => (p.shows || []).forEach(x => { if (sh.has(x.id) || qs.has(x.id) || st.has(x.id)) E(`duplikat id reakcji ${x.id}`); sh.set(x.id, { ...x, person: p.id }); }));
-  const isTok = t => t.startsWith('show:') ? sh.has(t.slice(5)) : t.startsWith('lie:') || t.startsWith('st:') ? st.has(t.slice(t.indexOf(':') + 1)) : ev.has(t) || spots.has(t) || qs.has(t) || pz.has(t) || marks.has(t);
+  const WR = new Map((c.warrants || []).map(w => [w.id, w])); const PH = new Map(c.evidence.filter(e => e.phone).map(e => [e.id, e.phone]));
+  const isTok = t => t.startsWith('w:') ? WR.has(t.slice(2)) : t.startsWith('ph:') ? PH.has(t.slice(3)) : t.startsWith('show:') ? sh.has(t.slice(5)) : t.startsWith('lie:') || t.startsWith('st:') ? st.has(t.slice(t.indexOf(':') + 1)) : ev.has(t) || spots.has(t) || qs.has(t) || pz.has(t) || marks.has(t);
   const needEv = (id, where) => { if (!ev.has(id)) E(`${where}: brak dowodu ${id}`); };
   const marks = new Map(); c.evidence.forEach(e => { if (!e.audio) return; const A = e.audio, opts = A.options || [];
     if (!A.src || !fs.existsSync(path.join(root, A.src))) E(`nagranie ${e.id}: brak pliku ${A.src}`); if (!(A.dur > 0)) E(`nagranie ${e.id}: brak długości`); if (!Array.isArray(A.peaks) || A.peaks.length < 50) E(`nagranie ${e.id}: brak fali dźwięku (peaks)`);
@@ -159,6 +160,21 @@ for (const [f, c] of runs) {
   c.evidence.filter(e => e.private).forEach(e => { if (!c.privateClues.includes(e.id)) E(`dowód ${e.id} oznaczony jako tajny, ale nie rozdawany`); });
   c.people.forEach(p => (p.revealOn || []).forEach(x => { if (!st.has(x)) E(`${p.id}: revealOn wskazuje nieznane ${x}`); }));
   (c.hintTrail || []).forEach((h, i) => [...(h.when || []), ...(h.unless || [])].forEach(t => { if (!isTok(t)) E(`trop ${i}: nieznany token ${t}`); }));
+  // wnioski do prokuratora i zabezpieczone telefony (od 008)
+  const noP = new Set(c.evidence.filter(e => e.noProof).map(e => e.id));
+  if (WR.size !== (c.warrants || []).length) E('powtórzone id wniosków');
+  WR.forEach((w, id) => { ['title', 'kind', 'desc'].forEach(k => { if (!w[k]) E(`wniosek ${id}: brak pola ${k}`); });
+    if (w.decoy) { if (!w.decoyText) E(`wniosek ${id}: wniosek bez podstaw musi mieć decoyText`); if ((w.gives || []).length) E(`wniosek ${id}: wniosek bez podstaw nie może nic dawać`); }
+    else { if (!w.okText) E(`wniosek ${id}: brak okText`); if (!(w.groups || []).length) E(`wniosek ${id}: brak grup uzasadnienia`); if (!(w.gives || []).length && ![...spots.values()].some(sp => sp.requires && (sp.requires.all || []).includes('w:' + id))) E(`wniosek ${id}: nic nie daje i niczego nie odblokowuje`);
+      if ((w.groups || []).length > 3) E(`wniosek ${id}: więcej grup niż dowodów w uzasadnieniu (maks. 3)`);
+      (w.groups || []).forEach((gr, i) => { if (!gr.label || !gr.refuse) E(`wniosek ${id} grupa ${i}: brak label/refuse`); if (!(gr.any || []).length) E(`wniosek ${id} grupa ${i}: brak dowodów`); (gr.any || []).forEach(x => { needEv(x, `wniosek ${id}`); if (noP.has(x)) E(`wniosek ${id}: ${x} nie może być dowodem`); }); });
+      (w.gives || []).forEach(x => needEv(x, `wniosek ${id}`)); } });
+  PH.forEach((P, id) => { if (!/^\d{4}$/.test(P.pin || '')) E(`telefon ${id}: kod musi mieć 4 cyfry`); if (!(P.expert >= 2)) E(`telefon ${id}: biegły musi kosztować co najmniej 2 ruchy`); if (!P.owner || !P.lockText) E(`telefon ${id}: brak owner/lockText`);
+    if (!(P.pinFrom || []).length) E(`telefon ${id}: brak pinFrom — kod musi dać się wydedukować`); (P.pinFrom || []).forEach(t => { if (!isTok(t)) E(`telefon ${id}: pinFrom — nieznany token ${t}`); });
+    const allTxt = JSON.stringify(c.evidence.map(e => e.phone ? { ...e, phone: { ...e.phone, pin: '' } } : e)) + JSON.stringify(c.people); if (new RegExp('(?<!\\d)' + P.pin + '(?!\\d)').test(allTxt)) E(`telefon ${id}: kod ${P.pin} występuje wprost w treści sprawy`);
+    if (!(P.apps || []).length) E(`telefon ${id}: brak aplikacji`); (P.apps || []).forEach(a => { if (!a.id || !a.name || !(a.items || []).length) E(`telefon ${id}: aplikacja bez id/nazwy/pozycji`); a.items.forEach(x => { needEv(x, `telefon ${id}`); const xe = ev.get(x); if (xe && (xe.start || xe.private)) E(`telefon ${id}: ${x} nie może być w aktach początkowych ani tajnych`); }); }); });
+  noP.forEach(id => { const e = ev.get(id); if (!e.start) E(`dowód ${id}: noProof dozwolone tylko w aktach początkowych`); });
+  st.forEach((s, sid) => (s.contradicts || []).forEach(x => { if (noP.has(x)) E(`zeznanie ${sid}: ${x} (noProof) nie może podważać zeznań`); }));
   const timeRe = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
   const chkTime = (arr, w) => (arr || []).forEach(t => { if (!timeRe.test(t[0]) || !t[1] || !t[2]) E(`${w}: zły wpis czasu ${JSON.stringify(t)}`); });
   c.evidence.forEach(e => chkTime(e.time, e.id)); qs.forEach((q, id) => chkTime(q.time, id)); st.forEach((s, id) => chkTime(s.time, id)); pz.forEach((p, id) => chkTime((p.reward || {}).time, id));
@@ -172,13 +188,15 @@ for (const [f, c] of runs) {
   sh.forEach((x, xid) => (x.gives || []).forEach(id => addSrc(id, xid)));
   ((c.db && c.db.attach) || []).forEach(a => addSrc(a.ev, 'baza:' + a.rec));
   marks.forEach((m, mid) => (m.gives || []).forEach(id => addSrc(id, 'nagranie:' + mid)));
+  WR.forEach((w, wid) => (w.gives || []).forEach(id => addSrc(id, 'prokurator:' + wid)));
+  PH.forEach((P, pid) => (P.apps || []).forEach(a => (a.items || []).forEach(id => addSrc(id, 'telefon:' + pid))));
   ((c.clock && c.clock.events) || []).forEach(x => (x.gives || []).forEach(id => addSrc(id, 'zdarzenie:' + x.id)));
   c.evidence.forEach(e => { if (!sources.has(e.id)) E(`dowód ${e.id} nie ma źródła — nie da się go zdobyć`); });
 
   // 2. Symulacja osiągalności (zespół ujawnia wszystkie tajne akta)
   const K = new Set([...c.evidence.filter(e => e.start).map(e => e.id), ...(c.privateClues || []), ...((c.clock && c.clock.events) || []).flatMap(x => x.gives || [])]);
   const done = new Set(), claims = new Set(), broken = new Set(), solved = new Set();
-  const has = t => t.startsWith('show:') ? done.has(t) : t.startsWith('lie:') ? broken.has(t.slice(4)) : t.startsWith('st:') ? claims.has(t.slice(3)) : pz.has(t) ? solved.has(t) : spots.has(t) || qs.has(t) || marks.has(t) ? done.has(t) : K.has(t);
+  const has = t => t.startsWith('w:') || t.startsWith('ph:') ? done.has(t) : t.startsWith('show:') ? done.has(t) : t.startsWith('lie:') ? broken.has(t.slice(4)) : t.startsWith('st:') ? claims.has(t.slice(3)) : pz.has(t) ? solved.has(t) : spots.has(t) || qs.has(t) || marks.has(t) ? done.has(t) : K.has(t);
   let changed = true, rounds = 0;
   while (changed && rounds++ < 200) {
     changed = false;
@@ -188,6 +206,8 @@ for (const [f, c] of runs) {
     for (const [id, x] of sh) if (!done.has('show:' + id) && K.has(x.ev) && (x.requires || []).every(has)) { done.add('show:' + id); (x.gives || []).forEach(t => K.add(t)); (x.claims || []).forEach(t => claims.add(t)); changed = true; }
     ((c.db && c.db.attach) || []).forEach(a => { if (!K.has(a.ev) && a.paths.some(pt => pt.from.every(t => K.has(t)))) { K.add(a.ev); changed = true; } });
     marks.forEach((m, mid) => { if (!done.has(mid) && K.has(m.ev)) { done.add(mid); (m.gives || []).forEach(x => K.add(x)); changed = true; } });
+    WR.forEach((w, wid) => { if (!w.decoy && !done.has('w:' + wid) && w.groups.every(gr => gr.any.some(x => K.has(x)))) { done.add('w:' + wid); (w.gives || []).forEach(x => K.add(x)); changed = true; } });
+    PH.forEach((P, pid) => { if (!done.has('ph:' + pid) && K.has(pid)) { done.add('ph:' + pid); P.apps.forEach(a => a.items.forEach(x => K.add(x))); changed = true; } });
     for (const id of claims) { const s = st.get(id); if (!broken.has(id) && !s.truth && (s.contradicts || []).some(x => x.startsWith('st:') ? claims.has(x.slice(3)) : K.has(x))) { broken.add(id); (s.gives || []).forEach(x => K.add(x)); (s.reveals || []).forEach(x => claims.add(x)); changed = true; } }
   }
   c.evidence.forEach(e => { if (!K.has(e.id)) E(`dowód ${e.id} nieosiągalny w pełnym przejściu`); });
@@ -198,6 +218,8 @@ for (const [f, c] of runs) {
 
   sh.forEach((x, id) => { if (!done.has('show:' + id)) E(`reakcja ${id} nigdy nie padnie`); });
   marks.forEach((_, id) => { if (!done.has(id)) E(`znacznik nagrania ${id} nieosiągalny`); });
+  WR.forEach((w, id) => { if (!w.decoy && !done.has('w:' + id)) E(`wniosek ${id} nie da się uzasadnić w pełnym przejściu`); });
+  PH.forEach((P, id) => { if (!done.has('ph:' + id)) E(`telefon ${id} nieosiągalny`); (P.pinFrom || []).forEach(t => { if (isTok(t) && !has(t)) E(`telefon ${id}: wskazówka do kodu ${t} nieosiągalna`); }); });
   // zegar, mapa szlaków i ślady, które przepadają z czasem (od 007)
   const hmv = x => /^\d{1,2}:\d{2}$/.test(String(x)) ? String(x).split(':').map(Number).reduce((h, m) => h * 60 + m) : NaN;
   if (c.clock) { const KC = c.clock; const start = hmv((KC.start || '').split(' ')[1]);
@@ -237,12 +259,13 @@ for (const [f, c] of runs) {
     ids.forEach(id => { if (!l.spots.some(x => x.id === id)) E(`oględziny ${l.id}: nieznany punkt ${id}`); const [x, y, r] = sp[id]; if (!(x > 0 && x < 1 && y > 0 && y < 1 && r >= 0.015 && r <= 0.2)) E(`oględziny ${l.id}: złe położenie ${id}`); });
     const W = l.search.aspect || 1.5; ids.forEach((a, i) => ids.slice(i + 1).forEach(bb => { const [x1, y1, r1] = sp[a], [x2, y2, r2] = sp[bb]; if (Math.hypot((x1 - x2) * W, y1 - y2) < (r1 + r2) * W) E(`oględziny ${l.id}: obszary ${a} i ${bb} nachodzą na siebie`); })); });
   // raz odblokowane uprawnienie musi działać w każdej kolejnej sprawie (albo mieć fabularny powód braku)
-  const FEAT = { db: '005', show: '005', look: '006' };
+  const FEAT = { db: '005', show: '005', look: '006', warrant: '008' };
   Object.entries(FEAT).forEach(([k, since]) => { if (c.id >= since) { const off = c.offline && c.offline[k];
     if (k === 'db' && !c.db && !off) E(`uprawnienie „baza danych” odblokowane od ${since} — brak db i brak powodu w offline.db`);
+    if (k === 'warrant' && !off && !(c.warrants || []).filter(w => !w.decoy).length) E(`uprawnienie „wnioski do prokuratora” od ${since} — brak wniosków i brak powodu w offline.warrant`);
     if (k === 'look' && !off && !c.locations.some(l => l.search)) E(`uprawnienie „oględziny na zdjęciu” od ${since} — żadne miejsce nie ma search i brak powodu w offline.look`);
     if (k === 'show' && !off) c.people.forEach(p => { if (!(p.showDefault || []).length) E(`uprawnienie „okazywanie dowodów” od ${since} — osoba ${p.id} bez showDefault`); }); } });
-  (c.unlocks || []).forEach(k => { if (!['db', 'show', 'look'].includes(k)) E(`nieznane uprawnienie ${k}`); });
+  (c.unlocks || []).forEach(k => { if (!['db', 'show', 'look', 'warrant', 'phone'].includes(k)) E(`nieznane uprawnienie ${k}`); });
   // 5a. Baza danych w sprawie
   if (c.db) { const d = loadDB(); if (!d) E('sprawa korzysta z bazy, a brak data/baza');
     else {
@@ -288,6 +311,11 @@ for (const [f, c] of runs) {
   let total = 0;
   c.report.questions.forEach(q => {
     total += q.points + (q.proof ? q.proof.count * q.proof.each : 0);
+    if (q.type === 'charge') { if (!q.desc || !(q.count >= 1 && q.count <= 3)) E(`raport ${q.id}: rubryka bez opisu albo zła liczba dowodów`);
+      const S1 = new Set(q.strong || []), W1 = new Set(q.weak || []); [...S1].filter(x => W1.has(x)).forEach(x => E(`raport ${q.id}: ${x} jest jednocześnie mocny i słaby`));
+      [...S1, ...W1].forEach(x => { needEv(x, `raport ${q.id}`); if (noP.has(x)) E(`raport ${q.id}: ${x} (noProof) nie może być dowodem`); else if (ev.has(x) && !K.has(x)) E(`raport ${q.id}: dowód ${x} nieosiągalny`); });
+      if ([...S1].filter(x => K.has(x)).length < 2) E(`raport ${q.id}: rubryka wymaga co najmniej dwóch osiągalnych mocnych dowodów`); }
+    if (!['single', 'multi', 'order', 'charge'].includes(q.type)) E(`raport ${q.id}: nieznany typ ${q.type}`);
     if (q.type === 'single') { if (!q.options.some(o => o[0] === q.correct)) E(`raport ${q.id}: brak poprawnej opcji`); if (new Set(q.options.map(o => o[0])).size !== q.options.length) E(`raport ${q.id}: duplikat opcji`); }
     if (q.type === 'multi') { const ks = q.options.map(o => o[0]); if (new Set(ks).size !== ks.length) E(`raport ${q.id}: duplikat opcji`); if (!Array.isArray(q.correct) || !q.correct.length || q.correct.length >= ks.length) E(`raport ${q.id}: poprawny zbiór musi być niepusty i mniejszy niż liczba opcji`); else q.correct.forEach(k => { if (!ks.includes(k)) E(`raport ${q.id}: poprawna opcja ${k} nie istnieje`); }); }
     if (q.type === 'order') { const a = q.items.map(i => i[0]).sort().join(), b = q.correct.slice().sort().join(); if (a !== b) E(`raport ${q.id}: kolejność nie jest permutacją`); }
@@ -297,6 +325,9 @@ for (const [f, c] of runs) {
   const who = c.report.questions.find(q => q.id === 'r-who');
   if (who) who.options.forEach(o => { if (o[0] !== who.correct && !(c.endings.wrong || {})[o[0]]) E(`brak zakończenia dla błędnego oskarżenia: ${o[0]}`); });
   if (!c.endings.correct || !c.endings.correct.decision) E('brak zakończenia poprawnego z decyzją');
+  const hasCharge = c.report.questions.some(q => q.type === 'charge');
+  if (hasCharge && !(c.endings.wrong || {}).charge) E('akt z rubrykami: brak zakończenia endings.wrong.charge');
+  if (!hasCharge && !who) E('raport: brak pytania r-who i brak rubryk aktu oskarżenia');
 
   // 7. Zasoby
   [c.cover, c.keyart, c.ambience, c.art].filter(Boolean).forEach(a => { if (!fs.existsSync(path.join(root, a))) E(`brak pliku ${a}`); });

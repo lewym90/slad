@@ -4,7 +4,7 @@ Kooperacyjna gra detektywistyczna dla 1–6 osób (w pojedynkę — w trybie wsp
 
 > Kontynuacja prac (stan, zasady współpracy, lista zadań): **`docs/PRZEKAZANIE.md`**.
 
-Gotowe sprawy: 001 „Dom, który pamięta”, 002 „Ostatni pociąg”, 003 „Cisza w sanatorium”, 004 „Martwy kanał”, 005 „Pokój bez okien”, 006 „Ostatni seans”, 007 „Biała cisza”. Sprawy 008–010 są w przygotowaniu (widoczne w archiwum jako zapieczętowane). Aktualny numer wersji: Ustawienia → „Wersja gry”.
+Gotowe sprawy: 001 „Dom, który pamięta”, 002 „Ostatni pociąg”, 003 „Cisza w sanatorium”, 004 „Martwy kanał”, 005 „Pokój bez okien”, 006 „Ostatni seans”, 007 „Biała cisza”. Sprawa 008 jest zbudowana i czeka na media, 009–010 są w przygotowaniu (widoczne w archiwum jako zapieczętowane). Aktualny numer wersji: Ustawienia → „Wersja gry”.
 
 ## Tryby gry (wybór po otwarciu sprawy)
 - **Wspólny stół** — jeden ekran (laptop, telewizor, tablet). Wszyscy widzą wszystko. Informacje, które w drugim trybie są tajnymi aktami, trzeba zdobyć w śledztwie (m.in. w miejscu „Centrala wydziału”). Najlepszy we dwoje.
@@ -86,6 +86,13 @@ Nie otwieraj przez `file://` (Service Worker wymaga HTTP/HTTPS).
 - **Dowód dźwiękowy** (`evidence.audio`): odtwarzacz z falą dźwięku, gracze wskazują moment i rozpoznają odgłos tła; znaczniki (`marks`) z oknami czasu dają dowody. „Analiza technika” działa jak podpowiedź.
 - **Nowości sprawy** (`novelties`): karta „W tej sprawie po raz pierwszy” na starcie; instruktaż dostaje kartę o zegarze i mapie.
 - Gra w pojedynkę w trybie „Wspólny stół” (od 2.17.9).
+
+## Nowe mechaniki (2.19) — od sprawy 008
+- **Wnioski do prokuratora** (`warrants`, Analiza → Prokurator): cel wniosku + 1–3 dowody jako uzasadnienie; grupy warunków (`groups[].any`), odmowa z ogólnym powodem (`refuse`), wniosek-wabik (`decoy`). 1 ruch za wniosek. Token `w:<id>` w bramkach (np. przeszukanie domu).
+- **Zabezpieczony telefon** (`evidence.phone`): kod (`pin`, wskazówki `pinFrom` sprawdza walidator) albo biegły (`expert` ruchów); aplikacje z pozycjami-dowodami; przeglądanie za darmo, dołączenie do akt 1 ruch. Token `ph:<id>`.
+- **Akt oskarżenia z rubrykami** (`type: 'charge'`): do 3 dowodów na rubrykę, mocne/słabe/nietrafione; rubryka niezaliczona = odesłany akt (`endings.wrong.charge`).
+- **Prolog** (`intro.prologue`) i dowód `noProof`; pytania `columbo` („Jeszcze jedno pytanie…”).
+- Sprawa 008: `tools/build_008.py` (+ `b008_*.py`), prompty `tools/prompts_008.py` → `docs/PROMPTY_008.md`.
 
 ## Struktura
 - `index.html`, `styles.css`, `app.js` — aplikacja (bez zależności i bez budowania).

@@ -1,7 +1,7 @@
 /* ŚLAD 2.0 — silnik gry. Wszystkie postacie i zdarzenia są fikcyjne. */
 'use strict';
-const VERSION = '2.18.5';
-const BUILD = '14.11.2026';
+const VERSION = '2.19.0';
+const BUILD = '27.11.2026';
 let swReg = null;
 const STORE_KEY = 'slad.v2';
 
@@ -46,6 +46,8 @@ const FEATURES = {
   db: { name: 'Terminal baz danych', since: '005', where: 'Zakładka „Bazy” na dolnym pasku (i w każdej teczce w telefonie).', text: 'Od dziś macie dostęp do ogólnopolskich rejestrów: PESEL (osoby), CEPiK (pojazdy), KRS (firmy) i elektronicznych ksiąg wieczystych. Wyszukiwanie jest bezpłatne, ale dane trzeba wpisać dokładnie, jak w prawdziwym systemie. Żeby użyć wyniku w śledztwie, dołączcie wydruk do akt (1 ruch).' },
   show: { name: 'Okazywanie dowodów', since: '005', where: 'U każdej osoby zakładka „Okaż dowód”.', text: 'Możecie pokazać świadkowi zdjęcie, dokument albo wydruk i zobaczyć, jak zareaguje. To jeden ruch i nie jest to konfrontacja — nic nie tracicie, a jedno zdjęcie potrafi otworzyć nowy wątek.' },
   look: { name: 'Oględziny na zdjęciu', since: '006', where: 'W niektórych miejscach przycisk „Rozpocznij oględziny”.', text: 'Sami przeszukujecie zdjęcie miejsca. Przybliżcie je i wskażcie ślad palcem albo myszą. Licznik pokazuje, ile śladów jest w miejscu i ile już znaleźliście. Pudło nic nie kosztuje, znaleziony ślad to jeden ruch.' },
+  warrant: { name: 'Wnioski do prokuratora', since: '008', where: 'Analiza → Prokurator.', text: 'Przeszukanie, dane od operatora, rachunek w banku — o to prosicie prokuratora. Wybieracie, czego chcecie, i dołączacie od jednego do trzech dowodów jako uzasadnienie. Prokurator się zgodzi albo odmówi i powie ogólnie, czego brakuje. Każdy wniosek to jeden ruch, a odrzucony możecie złożyć jeszcze raz.' },
+  phone: { name: 'Analiza zabezpieczonego telefonu', since: '008', where: 'W aktach, przy zabezpieczonym telefonie: przycisk „Otwórz telefon”.', text: 'Zabezpieczony telefon możecie przejrzeć: wiadomości, połączenia, aplikacje i kosz. Najpierw trzeba go odblokować: kodem, jeśli go ustalicie, albo przez biegłego, co kosztuje kilka ruchów. Przeglądanie jest bezpłatne, dołączenie znaleziska do akt to jeden ruch.' },
 };
 const ROLES = [
   { id: 'koord', name: 'Koordynator', tip: 'Pilnujesz głównych pytań sprawy i decydujesz, kiedy zespół jest gotów złożyć raport.' },
@@ -116,6 +118,8 @@ function indexCase(c) {
   ((c.tableMode && c.tableMode.locations) || []).forEach(l => l.spots.forEach(sp => setSrc(sp.gives, 'team')));
   c.people.forEach(p => { p.questions.forEach(q => setSrc(q.gives, 'talk')); p.statements.forEach(st => setSrc(st.gives, 'talk')); (p.shows || []).forEach(x => setSrc(x.gives, 'talk')); });
   c.evidence.forEach(e => ((e.audio || {}).marks || []).forEach(m => setSrc(m.gives, 'other')));
+  c.warrant = Object.fromEntries((c.warrants || []).map(w => [w.id, w])); (c.warrants || []).forEach(w => setSrc(w.gives, 'prok'));
+  c.phoneItem = {}; c.evidence.forEach(e => ((e.phone || {}).apps || []).forEach(a => a.items.forEach(it => { c.phoneItem[it] = { phone: e.id, app: a.id }; setSrc([it], 'phone'); })));
   c.evidence.forEach(e => { if (!c.evSrc[e.id]) c.evSrc[e.id] = 'other'; });
   return c;
 }
@@ -170,6 +174,8 @@ function has(g, c, tok) {
   if (tok.startsWith('lie:')) return g.broken.includes(tok.slice(4));
   if (tok.startsWith('st:')) return g.claims.includes(tok.slice(3));
   if (tok.startsWith('show:')) return (g.showsDone || []).includes(tok.slice(5));
+  if (tok.startsWith('w:')) return !!((g.warrants || {})[tok.slice(2)] || {}).ok;
+  if (tok.startsWith('ph:')) return !!((g.phones || {})[tok.slice(3)] || {}).open;
   if (c.mark && c.mark[tok]) return (g.marks || []).includes(tok);
   if (c.puzzle[tok]) return !!(g.puzzles[tok] && g.puzzles[tok].solved);
   if (c.spot[tok]) return g.spots.includes(tok);
@@ -460,6 +466,10 @@ async function renderHome() {
 
 /* ---------- wprowadzenie do sprawy ---------- */
 let setupCount = 2; let setupNames = []; let setupMode = null; let setupDiff = 'sledczy';
+function prologueHTML(c) {
+  const P = c.intro && c.intro.prologue; if (!P) return '';
+  return `<article class="paper brief prologue"><span class="stamp">Prolog</span><div class="eyebrow" style="color:var(--red)">${esc(P.kicker)}</div><h2>${esc(P.title)}</h2>${P.paras.map((x, i) => `<p${i === P.paras.length - 1 ? ' class="pro-last"' : ''}>${esc(x)}</p>`).join('')}</article>`;
+}
 async function renderIntro(id) {
   const c = await getCase(id); const g = G(id);
   if (!setupNames.length) setupNames = ['', '', '', '', '', ''];
@@ -472,6 +482,7 @@ async function renderIntro(id) {
   app().innerHTML = `<div class="intro">
    <div class="intro-hero">${c.introVideo && S.settings.motion !== 'off' && mediaOK(c.introVideo) ? `<video src="${esc(c.introVideo)}" poster="${esc(c.introVideo.replace(/\.mp4$/, '.webp'))}" autoplay muted loop playsinline preload="auto" aria-label="${esc(c.title)}"></video>` : `<img src="${esc(c.keyart || c.art || c.cover)}" alt="${esc(c.title)} — plansza tytułowa">`}<button class="icon-btn back" data-a="home" aria-label="Archiwum">${I.back}</button></div>
    <div class="intro-wrap">
+    ${prologueHTML(c)}
     <article class="paper brief"><span class="stamp">Ściśle tajne</span>
      <div class="eyebrow" style="color:var(--red)">Akta sprawy ${esc(c.id)} · ${esc(c.genre)}</div>
      <h1>${esc(c.title)}</h1><p class="lead tw">${esc(c.intro.lead)}</p>
@@ -938,7 +949,7 @@ function ovPerson(c, g, id, mode) {
   const tr = log.map(m => { if (m.t === 'q') return `<div class="tq">${esc(m.text)}</div>`; if (m.t === 'show') return `<div class="tq show">${I.eye} ${esc(m.text)}</div>`; const vs = voiceFor(c, p.id, m); return `<div class="ta ${m.t === 'break' ? 'break' : m.t === 'deflect' ? 'deflect' : ''}"><span class="who">${esc(personName(g, p))}${m.t === 'break' ? (m.mk ? ' · sprostowanie' : ' · po konfrontacji') : ''}${vs ? `<button class="vplay" data-a="vplay" data-src="${esc(vs)}" aria-label="Odsłuchaj wypowiedź">${I.sound}</button>` : ''}</span>${esc(m.text)}</div>`; }).join('');
   return { title: personName(g, p), kicker: 'Przesłuchanie', full: true, body: head + `${c.voiceDir ? `<div class="vbar"><button class="btn small ghost" data-a="voices-toggle">${voicesOn() ? I.sound + ' Głosy świadków: włączone' : I.mute + ' Głosy świadków: wyłączone'}</button></div>` : ''}<div class="transcript" id="transcript">${tr || '<p class="muted">Rozmowa jeszcze się nie zaczęła.</p>'}</div>
    ${away ? awayP : `<div class="eyebrow" style="margin:18px 0 8px">Zadaj pytanie · ${c.clock ? costTxt(c, 'ask') : '1 ruch'}</div>
-   <div class="qlist">${qs.map(q => `<button class="q ${g.asked.includes(q.id) ? 'asked' : ''}" data-a="ask" data-id="${q.id}" ${g.asked.includes(q.id) ? 'disabled' : ''}>${esc(q.q)}</button>`).join('')}</div>`}
+   <div class="qlist">${qs.map(q => `<button class="q ${g.asked.includes(q.id) ? 'asked' : ''}${q.columbo ? ' columbo' : ''}" data-a="ask" data-id="${q.id}" ${g.asked.includes(q.id) ? 'disabled' : ''}>${q.columbo ? '<span class="q-more">Jeszcze jedno pytanie…</span>' : ''}${esc(q.q)}</button>`).join('')}</div>`}
    ${qs.length < p.questions.length ? `<p class="muted" style="font-size:.85rem;margin-top:10px">Kolejne pytania pojawią się, gdy zdobędziecie odpowiednie materiały.</p>` : ''}` };
 }
 function doAsk(c, g, qid) {
@@ -983,12 +994,13 @@ function ovConfront(c, g, sid, o) {
    <div id="cf-groups">${groups.join('')}</div>` };
 }
 function evGroups(c, ids, item) {
-  const order = ['start', ...c.locations.map(l => 'loc:' + l.id), 'talk', 'db', 'team', 'other'];
-  const label = k => k === 'start' ? 'Akta początkowe' : k === 'talk' ? 'Z przesłuchań' : k === 'db' ? 'Wydruki z baz danych' : k === 'team' ? 'Notatki zespołu' : k === 'other' ? 'Inne' : c.loc[k.slice(4)].name;
+  const order = ['start', ...c.locations.map(l => 'loc:' + l.id), 'talk', 'db', 'prok', 'phone', 'team', 'other'];
+  const label = k => k === 'start' ? 'Akta początkowe' : k === 'talk' ? 'Z przesłuchań' : k === 'db' ? 'Wydruki z baz danych' : k === 'prok' ? 'Na wniosek do prokuratora' : k === 'phone' ? 'Z zabezpieczonego telefonu' : k === 'team' ? 'Notatki zespołu' : k === 'other' ? 'Inne' : c.loc[k.slice(4)].name;
+  ids = ids.filter(id => !(c.ev[id] && c.ev[id].noProof));
   return order.map(k => { const list = ids.filter(id => (c.evSrc[id] || 'other') === k); return list.length ? `<details class="cf-group" open><summary>${esc(label(k))} <i>${list.length}</i></summary><div class="cf-list">${list.map(item).join('')}</div></details>` : ''; }).filter(Boolean);
 }
 function cfFilter() {
-  const o = topOv(); if (!o || !(o.type === 'confront' || (o.type === 'person' && o.mode === 'show'))) return; const cat = o.cat || 'all'; let any = false;
+  const o = topOv(); if (!o || !(o.type === 'confront' || o.type === 'warrant' || (o.type === 'person' && o.mode === 'show'))) return; const cat = o.cat || 'all'; let any = false;
   document.querySelectorAll('#cf-groups .cf-group').forEach(gr => { let n = 0; gr.querySelectorAll('.cf-item').forEach(it => { const ok = (cat === 'all' || it.dataset.cat === cat) ; it.hidden = !ok; if (ok) n++; }); gr.hidden = !n; if (n) any = true; });
 }
 function doConfront(c, g, sid, evid) {
@@ -1016,8 +1028,9 @@ function doConfront(c, g, sid, evid) {
 let anaTab = 'zagadki';
 function puzzleVisible(c, g, pz) { return pz.requires.every(r => has(g, c, r)); }
 function viewAnalysis(c, g) {
-  const tabs = [['zagadki', 'Zagadki'], ['czas', 'Oś czasu'], ['podejrzani', 'Podejrzani'], ...(c.mode === 'table' ? [] : [['tajne', 'Tajne akta']]), ['zespol', 'Zespół'], ['notatki', 'Notatki']];
+  const tabs = [['zagadki', 'Zagadki'], ...((c.warrants || []).length ? [['prokurator', 'Prokurator']] : []), ['czas', 'Oś czasu'], ['podejrzani', 'Podejrzani'], ...(c.mode === 'table' ? [] : [['tajne', 'Tajne akta']]), ['zespol', 'Zespół'], ['notatki', 'Notatki']];
   if (c.mode === 'table' && anaTab === 'tajne') anaTab = 'zagadki';
+  if (anaTab === 'prokurator' && !(c.warrants || []).length) anaTab = 'zagadki';
   let inner = '';
   if (anaTab === 'zagadki') {
     const vis = c.puzzles.filter(pz => puzzleVisible(c, g, pz));
@@ -1032,6 +1045,7 @@ function viewAnalysis(c, g) {
   else if (anaTab === 'tajne') inner = `<p class="muted">Każdy gracz ma swoje tajne akta. Przekażcie urządzenie właścicielowi — tylko on może je przeczytać i zdecydować o ujawnieniu.</p>
     <div class="cards2">${g.players.map((pl, i) => { const all = g.priv[i] || []; const sh = all.filter(id => g.shared.includes(id)).length; return `<div class="panel"><div class="eyebrow">${esc(ROLES.find(r => r.id === pl.role).name)}</div><h3>${esc(pl.name)}</h3><p>Teczka: ${all.length} dokumenty · ujawnione: ${sh}</p><button class="btn small ghost" data-a="priv" data-i="${i}">${I.lock} Otwórz teczkę</button></div>`; }).join('')}</div>`;
   if (anaTab === 'podejrzani') inner = matrixHTML(c, g);
+  if (anaTab === 'prokurator') inner = viewWarrants(c, g);
   if (anaTab === 'zespol') inner = teamHTML(c, g);
   if (anaTab === 'notatki') inner = `<div class="field"><label for="notes">Wspólne notatki zespołu</label><textarea class="input" id="notes" data-notes placeholder="Hipotezy, podejrzenia, pytania do sprawdzenia…">${esc(g.notes)}</textarea></div>`;
   return `<div class="page-head"><div><div class="eyebrow">Warsztat dedukcji</div><h2>Analiza</h2><p>Zagadki, oś czasu, podejrzani${c.mode === 'table' ? '' : ', tajne akta'}, zespół i notatki. Gdy jesteście pewni — złóżcie akt oskarżenia.</p></div></div>
@@ -1052,7 +1066,7 @@ function teamHTML(c, g) {
   const pw = g.players.map(pl => { const P = POWERS[pl.role]; const used = (g.used || {})[pl.role]; const armed = g.armed === P.kind && !used;
     return `<div class="panel power ${used ? 'used' : ''}"><div class="eyebrow">${esc(ROLES.find(r => r.id === pl.role).name)}</div><h3>${esc(pl.name)}</h3><p><b>${esc(P.name)}</b> — ${esc(powerDesc(c, P))}</p>
      ${used ? '<span class="chip">Wykorzystana</span>' : armed ? `<span class="chip red">Aktywna — zadziała przy następnej akcji</span> <button class="btn small ghost" data-a="power-off">Anuluj</button>` : `<button class="btn small" data-a="power" data-role="${pl.role}" ${g.report ? 'disabled' : ''}>Użyj zdolności</button>`}</div>`; }).join('');
-  const vote = g.mode === 'phones' ? `<div class="panel"><div class="eyebrow">Przed aktem oskarżenia</div><h3>Głosowanie zespołu</h3><p>Każdy w swoim telefonie (w teczce) typuje sprawcę i motyw — po cichu. Na sygnał wszyscy pokazujecie ekrany. Jeśli się nie zgadzacie, najpierw dyskusja, potem raport.</p><button class="btn" data-a="vote" ${g.report ? 'disabled' : ''}>Rozpocznij głosowanie</button>${g.vote ? `<p class="muted" style="margin-top:10px">Ostatnie głosowanie: ${g.vote === 'zgodni' ? 'zespół zgodny' : 'zespół podzielony'}.</p>` : ''}</div>` : '';
+  const vote = g.mode === 'phones' && c.report.questions.some(q => q.id === 'r-who') ? `<div class="panel"><div class="eyebrow">Przed aktem oskarżenia</div><h3>Głosowanie zespołu</h3><p>Każdy w swoim telefonie (w teczce) typuje sprawcę i motyw — po cichu. Na sygnał wszyscy pokazujecie ekrany. Jeśli się nie zgadzacie, najpierw dyskusja, potem raport.</p><button class="btn" data-a="vote" ${g.report ? 'disabled' : ''}>Rozpocznij głosowanie</button>${g.vote ? `<p class="muted" style="margin-top:10px">Ostatnie głosowanie: ${g.vote === 'zgodni' ? 'zespół zgodny' : 'zespół podzielony'}.</p>` : ''}</div>` : '';
   return `<p class="muted">Poziom trudności: <b>${esc(D.name)}</b> · ${c.clock ? `norma czasu: raport do <b>${fmtHM(clockStart(c) + parMin(c, g))}</b>` : `norma ruchów: <b>${effPar(c, g)}</b>`}. Każda rola ma jedną zdolność na całą sprawę. Uzgodnijcie, kto i kiedy jej użyje.</p>
    ${vote}<div class="cards2" style="margin-top:16px">${pw}</div>`;
 }
@@ -1074,6 +1088,68 @@ function timelineHTML(c, g) {
   });
   return out + '</div>';
 }
+
+/* --- WNIOSKI DO PROKURATORA (od 008): cel + 1–3 dowody jako uzasadnienie; każda grupa warunków musi mieć dowód --- */
+const proofable = (c, id) => !!c.ev[id] && !c.ev[id].noProof;
+function judgeWarrant(w, picks) {
+  if (w.decoy) return { ok: false, reason: w.decoyText };
+  const miss = w.groups.find(gr => !picks.some(id => gr.any.includes(id)));
+  return miss ? { ok: false, reason: miss.refuse } : { ok: true };
+}
+function doWarrant(c, g, id, picks) {
+  const w = c.warrant[id]; if (!w) return null; const W = (g.warrants = g.warrants || {});
+  if (W[id] && W[id].ok) return W[id];
+  picks = [...new Set(picks)].filter(x => proofable(c, x) && known(g, x)).slice(0, 3); if (!picks.length) return null;
+  spend(c, g, 'warrant'); const r = judgeWarrant(w, picks);
+  W[id] = { ok: r.ok, tries: ((W[id] || {}).tries || 0) + 1, reason: r.ok ? null : r.reason, picks };
+  if (r.ok) gain(g, c, w.gives, true);
+  save(); return W[id];
+}
+function viewWarrants(c, g) {
+  const W = g.warrants || {};
+  return `<p class="muted">Prokurator zgodzi się na przeszukanie, dane od operatora albo z banku tylko wtedy, gdy wniosek uzasadnicie dowodami z akt. Do każdego wniosku dołączacie od jednego do trzech dowodów. Złożenie wniosku to ${c.clock ? costTxt(c, 'warrant') : 'jeden ruch'}. Odrzucony możecie poprawić i złożyć jeszcze raz.</p>
+   <div class="cards2">${c.warrants.map(w => { const s = W[w.id]; return `<div class="panel warrant ${s && s.ok ? 'solved' : ''}"><div class="eyebrow">${esc(w.kind)}</div><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
+    ${s && s.ok ? `<div class="result-ok"><b>Zgoda prokuratora.</b> ${esc(w.okText)}${(w.gives || []).length ? `<div class="w-got">${w.gives.map(x => c.ev[x] ? `<button class="chip" data-a="ev" data-id="${x}">${esc(c.ev[x].title)}</button>` : '').join(' ')}</div>` : ''}</div>`
+     : `${s ? `<div class="result-bad"><b>Odmowa (wniosek ${s.tries}).</b> ${esc(s.reason)}</div>` : ''}<button class="btn small" data-a="warrant" data-id="${w.id}" ${g.report ? 'disabled' : ''}>${s ? 'Popraw i złóż ponownie' : 'Przygotuj wniosek'}</button>`}</div>`; }).join('')}</div>`;
+}
+function ovWarrant(c, g, o) {
+  const w = c.warrant[o.id]; const picks = o.picks = o.picks || []; const s = (g.warrants || {})[o.id];
+  if (s && s.ok) return { title: w.title, kicker: 'Wniosek do prokuratora', body: `<div class="result-ok"><b>Zgoda prokuratora.</b> ${esc(w.okText)}</div>${(w.gives || []).map(x => c.ev[x] ? `<button class="chip" data-a="ev" data-id="${x}">${esc(c.ev[x].title)}</button>` : '').join(' ')}<div class="row-actions"><button class="btn" data-a="close-all">Wróć do śledztwa</button></div>` };
+  const item = id => `<div class="cf-item" data-cat="${evCat(c, id)}"><button class="cf-main wpick" data-a="wpick" data-id="${id}" aria-pressed="${picks.includes(id)}"><small>${esc(c.ev[id].type)} · ${esc(evNo(id))}${picks.includes(id) ? ' · w uzasadnieniu' : ''}</small><b>${esc(c.ev[id].title)}</b><span>${esc(c.ev[id].summary)}</span></button><button class="cf-prev" data-a="cf-preview" data-id="${id}" aria-label="Podgląd">${I.eye}</button></div>`;
+  return { title: w.title, kicker: 'Wniosek do prokuratora', full: true, body: `<div class="cf-sticky"><div class="stmt"><q>${esc(w.desc)}</q></div>
+    ${o.msg ? `<div class="result-bad"><b>Odmowa.</b> ${esc(o.msg)}</div>` : s ? `<div class="result-bad"><b>Poprzednia odmowa.</b> ${esc(s.reason)}</div>` : ''}
+    <div class="row-actions" style="margin-top:8px"><button class="btn red" data-a="warrant-go" data-id="${w.id}" ${picks.length ? '' : 'disabled'}>Złóż wniosek · ${picks.length}/3 dowody · ${c.clock ? costTxt(c, 'warrant') : '1 ruch'}</button></div>
+    <div class="cf-tools"><div class="cf-tabs">${CONF_TABS.filter(([k]) => k !== 'talk').map(([k, n]) => `<button data-a="cf-tab" data-k="${k}" aria-pressed="${k === (o.cat || 'all')}">${n}</button>`).join('')}</div></div></div>
+    <p class="muted" style="margin:12px 0 4px;font-size:.85rem">Zaznaczcie od jednego do trzech dowodów, które uzasadniają wniosek. Prokurator czyta tylko to, co dołączycie do wniosku.</p>
+    <div id="cf-groups">${evGroups(c, visibleEvidence(g, c), item).join('')}</div>` };
+}
+
+/* --- ZABEZPIECZONY TELEFON (od 008): kod albo biegły; przeglądanie za darmo, dołączenie do akt = ruch --- */
+function ovPhone(c, g, o) {
+  const e = c.ev[o.id]; const P = e.phone; const st = (g.phones || {})[o.id] || {};
+  const frame = (inner, bar) => `<div class="phone-wrap"><div class="phone-frame"><div class="ph-status"><span>${esc(P.clock || '')}</span><span>${esc(P.owner)}</span><span>${st.open ? '🔓' : '🔒'}</span></div>${bar || ''}<div class="ph-screen">${inner}</div></div></div>`;
+  if (!st.open) {
+    const pin = o.pin || ''; const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
+    return { title: e.title, kicker: 'Zabezpieczony telefon', body: frame(`<div class="ph-lock"><div class="ph-lock-t">Wpisz kod</div><div class="ph-dots">${[0, 1, 2, 3].map(i => `<i class="${i < pin.length ? 'on' : ''}"></i>`).join('')}</div>
+      ${o.msg ? `<div class="ph-err">${esc(o.msg)}</div>` : '<div class="ph-err"></div>'}
+      <div class="ph-keys">${keys.map(k => k === '' ? '<span></span>' : k === '⌫' ? `<button data-a="ph-del" aria-label="Usuń cyfrę">⌫</button>` : `<button data-a="ph-key" data-k="${k}">${k}</button>`).join('')}</div></div>`)
+      + `<p class="muted" style="font-size:.88rem;margin-top:14px">${esc(P.lockText)} Błędny kod nic nie kosztuje${st.tries ? ` (próby: ${st.tries})` : ''}.</p>
+      <div class="row-actions"><button class="btn ghost" data-a="ph-expert" data-id="${o.id}" ${g.report ? 'disabled' : ''}>Przekażcie telefon biegłemu · ${P.expert} ${P.expert < 5 ? 'ruchy' : 'ruchów'}</button></div>` };
+  }
+  const apps = P.apps;
+  if (o.item) {
+    const it = c.ev[o.item]; const has1 = known(g, o.item); const app = apps.find(a => a.items.includes(o.item));
+    return { title: e.title, kicker: app ? app.name : 'Telefon', body: frame(`<div class="ph-item">${docHTML(c, it, true)}</div>`, `<div class="ph-bar"><button data-a="ph-back" aria-label="Wstecz">${I.back}</button><b>${esc(app ? app.name : '')}</b></div>`)
+      + `<div class="row-actions">${has1 ? `<span class="chip">W aktach</span><button class="btn small ghost" data-a="ev" data-id="${o.item}">Otwórz w aktach</button>` : `<button class="btn" data-a="ph-attach" data-id="${o.item}" ${g.report ? 'disabled' : ''}>Dołącz do akt · ${c.clock ? costTxt(c, 'attach') : '1 ruch'}</button>`}</div>` };
+  }
+  if (o.app) {
+    const app = apps.find(a => a.id === o.app);
+    return { title: e.title, kicker: app.name, body: frame(`<div class="ph-list">${app.items.map(id => `<button class="ph-row" data-a="ph-item" data-id="${id}"><b>${esc(c.ev[id].title)}</b><small>${esc(c.ev[id].summary)}</small>${known(g, id) ? '<span class="chip">w aktach</span>' : ''}</button>`).join('')}</div>`, `<div class="ph-bar"><button data-a="ph-back" aria-label="Wstecz">${I.back}</button><b>${esc(app.name)}</b></div>`) };
+  }
+  return { title: e.title, kicker: st.by === 'expert' ? 'Odblokowany przez biegłego' : 'Odblokowany kodem', body: frame(`<div class="ph-apps">${apps.map(a => { const n = a.items.filter(id => known(g, id)).length; return `<button class="ph-app" data-a="ph-app" data-id="${a.id}"><span class="ph-ic">${esc(a.icon || '•')}</span><b>${esc(a.name)}</b><small>${a.items.length} poz.${n ? ` · w aktach ${n}` : ''}</small></button>`; }).join('')}</div>`)
+    + `<p class="muted" style="font-size:.88rem;margin-top:14px">Przeglądanie telefonu nic nie kosztuje. Żeby wykorzystać znalezisko w śledztwie (wnioski, konfrontacje, akt oskarżenia), dołączcie je do akt.</p>` };
+}
+function phoneOpen(c, g, id, by) { g.phones = g.phones || {}; g.phones[id] = { ...(g.phones[id] || {}), open: true, by }; save(); toast(c.ev[id].title, by === 'expert' ? 'Biegły odblokował telefon' : 'Telefon odblokowany', 'Telefon'); sfx('unlock'); }
 
 /* zagadka */
 let dialVals = {}, gridVals = {};
@@ -1327,10 +1403,10 @@ function renderReport(c, g) {
   const Q = c.report.questions; const d = g.draft; const step = Math.min(d.step, Q.length);
   const prog = `<div class="rep-progress">${Q.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}<i class="${step >= Q.length ? 'on' : ''}"></i></div>`;
   if (step >= Q.length) {
-    const missing = Q.filter(q => q.type === 'order' ? !d.order : q.type === 'multi' ? !(d.answers[q.id] && d.answers[q.id].length) : !d.answers[q.id]).length;
+    const missing = Q.filter(q => q.type === 'order' ? !d.order : q.type === 'multi' ? !(d.answers[q.id] && d.answers[q.id].length) : q.type === 'charge' ? !((d.charge || {})[q.id] || []).length : !d.answers[q.id]).length;
     return `<div class="rep-step">${prog}<div class="eyebrow">Ostatni krok</div><h2 style="font-size:2.2rem;margin:.2em 0 .4em">Podpis i złożenie raportu</h2>
-     <div class="panel">${Q.map(q => `<p style="margin:.6em 0"><span class="eyebrow">${esc(q.q)}</span><br>${q.type === 'order' ? (d.order ? d.order.map(k => esc(q.items.find(x => x[0] === k)[1])).join(' → ') : '<i>brak</i>') : q.type === 'multi' ? ((d.answers[q.id] || []).length ? (d.answers[q.id] || []).map(k => esc((q.options.find(o => o[0] === k) || [, k])[1])).join(' · ') : '<i>— brak odpowiedzi —</i>') : esc((q.options.find(o => o[0] === d.answers[q.id]) || [, '— brak odpowiedzi —'])[1])}</p>`).join('')}
-     <p><span class="eyebrow">Wskazane dowody</span><br>${d.proofs.length ? d.proofs.map(id => esc(c.ev[id].title)).join(' · ') : '<i>brak</i>'}</p></div>
+     <div class="panel">${Q.map(q => `<p style="margin:.6em 0"><span class="eyebrow">${esc(q.q)}</span><br>${q.type === 'charge' ? (((d.charge || {})[q.id] || []).length ? d.charge[q.id].map(id => esc(c.ev[id].title)).join(' · ') : '<i>— brak dowodów —</i>') : q.type === 'order' ? (d.order ? d.order.map(k => esc(q.items.find(x => x[0] === k)[1])).join(' → ') : '<i>brak</i>') : q.type === 'multi' ? ((d.answers[q.id] || []).length ? (d.answers[q.id] || []).map(k => esc((q.options.find(o => o[0] === k) || [, k])[1])).join(' · ') : '<i>— brak odpowiedzi —</i>') : esc((q.options.find(o => o[0] === d.answers[q.id]) || [, '— brak odpowiedzi —'])[1])}</p>`).join('')}
+     ${Q.some(q => q.proof) ? `<p><span class="eyebrow">Wskazane dowody</span><br>${d.proofs.length ? d.proofs.map(id => esc(c.ev[id].title)).join(' · ') : '<i>brak</i>'}</p>` : ''}</div>
      ${missing ? `<div class="result-bad">Brakuje odpowiedzi na ${missing} pytań. Możecie złożyć raport, ale stracicie te punkty.</div>` : ''}
      <div class="row-actions"><button class="btn ghost" data-a="rstep" data-d="-1">Wstecz</button><button class="btn red" data-a="submit">Podpisz i złóż raport</button></div>
      <p class="muted" style="font-size:.85rem;margin-top:10px">Po złożeniu raportu poznacie rozwiązanie. Nie da się go już zmienić.</p></div>`;
@@ -1340,6 +1416,10 @@ function renderReport(c, g) {
     body = q.options.map(([k, l]) => `<button class="opt" aria-pressed="${d.answers[q.id] === k}" data-a="ropt" data-q="${q.id}" data-k="${k}">${esc(l)}</button>`).join('');
     if (q.proof) body += `<div class="eyebrow" style="margin-top:22px">${esc(q.proof.label)} (${d.proofs.length}/${q.proof.count})</div>
       <div class="pick">${visibleEvidence(g, c).map(id => `<button aria-pressed="${d.proofs.includes(id)}" data-a="rproof" data-id="${id}" data-max="${q.proof.count}"><small>${esc(c.ev[id].type)}</small>${esc(c.ev[id].title)}</button>`).join('')}</div>`;
+  } else if (q.type === 'charge') {
+    const cur = (d.charge || {})[q.id] || [];
+    body = `<p class="muted">${esc(q.desc)}</p><div class="eyebrow" style="margin-top:14px">Dowody w tej rubryce (${cur.length}/${q.count})</div>
+     <div class="pick">${visibleEvidence(g, c).filter(id => proofable(c, id)).map(id => `<button aria-pressed="${cur.includes(id)}" data-a="rcharge" data-q="${q.id}" data-id="${id}" data-max="${q.count}"><small>${esc(c.ev[id].type)}</small>${esc(c.ev[id].title)}</button>`).join('')}</div>`;
   } else if (q.type === 'multi') {
     const cur = d.answers[q.id] || [];
     body = `<p class="muted">${esc(q.hint || 'Zaznaczcie wszystkie właściwe osoby. Każda błędna odpowiedź odejmuje punkty za trafną.')}</p>` + q.options.map(([k, l]) => `<button class="opt multi" aria-pressed="${cur.includes(k)}" data-a="rmulti" data-q="${q.id}" data-k="${k}">${esc(l)}</button>`).join('');
@@ -1347,16 +1427,20 @@ function renderReport(c, g) {
     if (!d.order) { d.order = shuffle(q.items.map(x => x[0]), g.created % 997 + 3); save(); }
     body = `<p class="muted">Przestawiajcie strzałkami. Pierwsze wydarzenie na górze.</p><ol class="order">${d.order.map((k, i) => `<li><span>${esc(q.items.find(x => x[0] === k)[1])}</span><button data-a="rord" data-i="${i}" data-d="-1" aria-label="W górę" ${i ? '' : 'disabled'}>▲</button><button data-a="rord" data-i="${i}" data-d="1" aria-label="W dół" ${i < d.order.length - 1 ? '' : 'disabled'}>▼</button></li>`).join('')}</ol>`;
   }
-  return `<div class="rep-step">${prog}<div class="eyebrow">Akt oskarżenia · pytanie ${step + 1} z ${Q.length} · ${q.points + (q.proof ? q.proof.count * q.proof.each : 0)} pkt</div>
+  return `<div class="rep-step">${prog}<div class="eyebrow">Akt oskarżenia · ${q.type === 'charge' ? 'rubryka' : 'pytanie'} ${step + 1} z ${Q.length} · ${q.points + (q.proof ? q.proof.count * q.proof.each : 0)} pkt</div>
    <h2 style="font-size:clamp(1.8rem,6vw,2.4rem);margin:.25em 0 .7em">${esc(q.q)}</h2>${body}
    <div class="row-actions"><button class="btn ghost" data-a="rstep" data-d="-1" ${step ? '' : 'disabled'}>Wstecz</button><button class="btn" data-a="rstep" data-d="1">Dalej</button></div></div>`;
 }
 function score(c, g) {
-  const d = g.draft; const lines = []; let pts = 0;
+  const d = g.draft; const lines = []; let pts = 0; const charge = {};
   c.report.questions.forEach(q => {
     if (q.type === 'single') {
       const ok = d.answers[q.id] === q.correct; pts += ok ? q.points : 0; lines.push([q.q, ok ? q.points : 0, q.points, ok]);
       if (q.proof) { const v = d.proofs.filter(id => q.proof.valid.includes(id)).length; const p = Math.min(v, q.proof.count) * q.proof.each; pts += p; lines.push(['Dowody wskazujące sprawcę', p, q.proof.count * q.proof.each, v >= q.proof.count]); }
+    } else if (q.type === 'charge') {
+      const cur = (d.charge || {})[q.id] || []; const st = cur.filter(x => q.strong.includes(x)).length, wk = cur.filter(x => q.weak.includes(x)).length, bad = cur.length - st - wk;
+      const v = Math.max(0, Math.min(1, st * 0.5 + wk * 0.25) - bad * 0.25); const p = Math.round(q.points * v); pts += p; lines.push([q.q, p, q.points, v >= 1]);
+      charge[q.id] = { pass: v >= 0.5, strong: st, weak: wk, bad };
     } else if (q.type === 'multi') {
       const cur = d.answers[q.id] || []; const hit = cur.filter(k => q.correct.includes(k)).length, bad = cur.length - hit; const p = Math.round(q.points * Math.max(0, hit - bad) / q.correct.length);
       pts += p; lines.push([q.q, p, q.points, hit === q.correct.length && bad === 0]);
@@ -1370,11 +1454,12 @@ function score(c, g) {
   const timeLine = c.clock ? [`Czas ponad normę (raport o ${fmtHM(nowMin(c, g))}, norma ${fmtHM(clockStart(c) + pm)})`, Math.min(15, Math.ceil(Math.max(0, used - pm) / (2 * unit)))] : [`Ruchy ponad normę (${g.actions}/${par})`, Math.min(15, Math.ceil(Math.max(0, g.actions - par) / 2))];
   const pen = [['Podpowiedzi w zagadkach' + (c.clock ? ' i analizie nagrań' : ''), hintPen], ['Tropy', g.trops * (D.trop || 0)], ['Nietrafione konfrontacje', g.failed * D.wrong], timeLine];
   const total = Math.max(0, pts - pen.reduce((s, p) => s + p[1], 0));
-  return { pts, lines, pen, total, rank: RANKS.find(r => total >= r[0])[1], answers: { ...d.answers }, proofs: d.proofs.slice(), order: (d.order || []).slice(), at: Date.now() };
+  return { pts, lines, pen, total, rank: RANKS.find(r => total >= r[0])[1], answers: { ...d.answers }, proofs: d.proofs.slice(), order: (d.order || []).slice(), charge, chargePicks: JSON.parse(JSON.stringify(d.charge || {})), at: Date.now() };
 }
 function renderResult(c, g) {
-  const R = g.report; const E = c.endings; const who = R.answers['r-who'];
-  const correctWho = who === c.report.questions.find(q => q.id === 'r-who').correct;
+  const R = g.report; const E = c.endings; const who = R.answers['r-who']; const CQ = c.report.questions.filter(q => q.type === 'charge');
+  const failed = CQ.filter(q => !((R.charge || {})[q.id] || {}).pass);
+  const correctWho = CQ.length ? !failed.length : who === c.report.questions.find(q => q.id === 'r-who').correct;
   const allCore = correctWho && R.lines.filter(l => l[2] >= 10).every(l => l[3]);
   let ending;
   if (correctWho) {
@@ -1383,7 +1468,7 @@ function renderResult(c, g) {
      ${ch ? `<h5 style="font-family:var(--f-ui);font-size:.66rem;letter-spacing:.22em;color:var(--red);text-transform:uppercase">Wasza decyzja: ${esc(ch.label)}</h5><p>${esc(ch.text)}</p>` : ''}</article>
      ${ch ? '' : `<div class="panel"><div class="eyebrow">Decyzja zespołu</div><h3>${esc(dec.q)}</h3>${dec.options.map(o => `<button class="opt" data-a="decide" data-id="${o.id}">${esc(o.label)}</button>`).join('')}</div>`}`;
   } else {
-    const w = E.wrong[who] || { title: 'Sprawa przegrana', text: 'Nie wskazaliście sprawcy. Sprawa trafia do archiwum spraw niewyjaśnionych.' };
+    const w = CQ.length ? { title: E.wrong.charge.title, text: `${E.wrong.charge.text} Prokurator odesłał akt, bo bez dowodów zostały rubryki: ${failed.map(q => q.q.toLowerCase()).join(', ')}.` } : E.wrong[who] || { title: 'Sprawa przegrana', text: 'Nie wskazaliście sprawcy. Sprawa trafia do archiwum spraw niewyjaśnionych.' };
     ending = `<article class="paper ending"><span class="stamp" style="position:absolute;right:16px;top:16px">Epilog</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></article>`;
   }
   return `<div class="rep-step"><div class="score"><div class="eyebrow">Wynik zespołu</div><div class="n">${R.total}</div><div class="eyebrow">na 100 punktów</div><div class="rank stamp drop">${esc(R.rank)}</div></div>
@@ -1414,7 +1499,7 @@ async function renderOv() {
   else if (o.type === 'dbrec' && o.k && o.k[0] === 'f') v = ovDbRec(FOLDER.c, null, o.id, false);
   else if (!c || !g) { ovStack = []; root.innerHTML = ''; return; }
   else if (o.type === 'dbrec') v = ovDbRec(c, g, o.id, true);
-  else if (o.type === 'ev') { v = { title: c.ev[o.id].title, kicker: 'Akta ' + c.id, body: docHTML(c, c.ev[o.id]) + `<div class="doc-actions">${o.from && c.stmt[o.from] ? `<button class="btn small" data-a="confront-with" data-s="${o.from}" data-id="${o.id}">Okaż ten dowód</button>` : ''}${o.fromP && c.person[o.fromP] ? `<button class="btn small" data-a="show" data-p="${o.fromP}" data-id="${o.id}">Pokaż: ${esc(personName(g, c.person[o.fromP]))}</button>` : ''}<button class="btn small ghost" data-a="pin" data-key="ev:${o.id}">${I.pin} Na tablicę</button></div>` }; if (!g.read.includes(o.id)) { g.read.push(o.id); save(); setTimeout(render, 0); } }
+  else if (o.type === 'ev') { v = { title: c.ev[o.id].title, kicker: 'Akta ' + c.id, body: docHTML(c, c.ev[o.id]) + `<div class="doc-actions">${o.from && c.stmt[o.from] ? `<button class="btn small" data-a="confront-with" data-s="${o.from}" data-id="${o.id}">Okaż ten dowód</button>` : ''}${o.fromP && c.person[o.fromP] ? `<button class="btn small" data-a="show" data-p="${o.fromP}" data-id="${o.id}">Pokaż: ${esc(personName(g, c.person[o.fromP]))}</button>` : ''}${c.ev[o.id].phone ? `<button class="btn small" data-a="phone" data-id="${o.id}">Otwórz telefon</button>` : ''}<button class="btn small ghost" data-a="pin" data-key="ev:${o.id}">${I.pin} Na tablicę</button></div>` }; if (!g.read.includes(o.id)) { g.read.push(o.id); save(); setTimeout(render, 0); } }
   else if (o.type === 'loc') v = ovLocation(c, g, o.id);
   else if (o.type === 'travel') v = ovTravel(c, g, o.id);
   else if (o.type === 'clock') v = ovClock(c, g);
@@ -1423,6 +1508,8 @@ async function renderOv() {
   else if (o.type === 'person') v = ovPerson(c, g, o.id, o.mode);
   else if (o.type === 'confront') v = ovConfront(c, g, o.id, o);
   else if (o.type === 'puzzle') v = ovPuzzle(c, g, o.id, o.msg);
+  else if (o.type === 'warrant') v = ovWarrant(c, g, o);
+  else if (o.type === 'phone') v = ovPhone(c, g, o);
   else if (o.type === 'priv') v = ovPrivate(c, g, o.i, o.opened);
   else if (o.type === 'qr') v = { title: 'Kod teczki', kicker: g.players[o.i].name, body: `<div class="qr-card big"><div class="qr">${qrSVG(folderURL(c, g, o.i))}</div><b>${esc(g.players[o.i].name)}</b><small>Zeskanuj aparatem telefonu</small></div>` };
   else if (o.type === 'reveal') v = { title: 'Ujawnij dokument', kicker: 'Tajne akta', body: `<p>Wpisz kod widoczny przy dokumencie w telefonie. Dokument trafi do wspólnych akt.</p><div class="field" style="margin:14px 0"><label for="revcode">Kod dokumentu</label><input class="input" id="revcode" maxlength="6" autocomplete="off" autocapitalize="characters" style="font-family:var(--f-mono);font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase"></div>${o.msg ? `<div class="result-bad">${esc(o.msg)}</div>` : ''}<button class="btn" data-a="reveal-go">Ujawnij</button>` };
@@ -1432,7 +1519,7 @@ async function renderOv() {
    <div class="ov-body">${v.body}</div></div></div>`;
   document.body.style.overflow = 'hidden';
   if (o.type === 'confront') { const hd = root.querySelector('.ov-head'), st = root.querySelector('.cf-sticky'); if (hd && st) st.style.top = hd.offsetHeight + 'px'; cfFilter(); }
-  if (o.type === 'person' && o.mode === 'show') cfFilter();
+  if ((o.type === 'person' && o.mode === 'show') || o.type === 'warrant') cfFilter();
   const tr = $('#transcript'); if (tr && o.scrollEnd) { tr.lastElementChild && tr.lastElementChild.scrollIntoView({ block: 'center' }); o.scrollEnd = false; }
   if (o.type === 'puzzle' && c && c.puzzle[o.id] && c.puzzle[o.id].input === 'torn' && !(g.puzzles[o.id] || {}).solved) mountTorn(c, g, o.id);
   const inp = $('#pzin'); if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') handlers.solve({ dataset: { id: o.id } }); });
@@ -1534,12 +1621,12 @@ async function renderChronicle() {
 /* ---------- akt oskarżenia do druku ---------- */
 function printReport(c, g) {
   const R = g.report; const Q = c.report.questions;
-  const ans = q => q.type === 'order' ? (R.order || []).map(k => (q.items.find(x => x[0] === k) || [, k])[1]).join(' → ') : q.type === 'multi' ? ((R.answers[q.id] || []).map(k => (q.options.find(o => o[0] === k) || [, k])[1]).join(', ') || '—') : ((q.options.find(o => o[0] === R.answers[q.id]) || [, '—'])[1]);
+  const ans = q => q.type === 'charge' ? (((R.chargePicks || {})[q.id] || []).map(id => c.ev[id] ? c.ev[id].title : id).join('; ') || '—') : q.type === 'order' ? (R.order || []).map(k => (q.items.find(x => x[0] === k) || [, k])[1]).join(' → ') : q.type === 'multi' ? ((R.answers[q.id] || []).map(k => (q.options.find(o => o[0] === k) || [, k])[1]).join(', ') || '—') : ((q.options.find(o => o[0] === R.answers[q.id]) || [, '—'])[1]);
   const role = id => (ROLES.find(r => r.id === id) || { name: '' }).name;
   const el = document.createElement('div'); el.id = 'printable';
   el.innerHTML = `<div class="pr-doc"><div class="pr-top"><div>WYDZIAŁ SPRAW NIEWYJAŚNIONYCH<br><small>Archiwum ŚLAD · dokument fikcyjny</small></div><div>Sygn. akt: ${esc(c.id)}/${new Date(R.at).getFullYear()}<br>${new Date(R.at).toLocaleDateString('pl-PL')}</div></div>
    <h1>AKT OSKARŻENIA</h1><h2>w sprawie: ${esc(c.title)}</h2>
-   <table class="pr-t">${Q.map(q => `<tr><th>${esc(q.type === 'order' ? 'Przebieg wydarzeń' : q.q)}</th><td>${esc(ans(q))}</td></tr>`).join('')}<tr><th>Dowody wskazane przeciwko sprawcy</th><td>${(R.proofs || []).map(id => esc(c.ev[id] ? c.ev[id].title : id)).join('; ') || '—'}</td></tr></table>
+   <table class="pr-t">${Q.map(q => `<tr><th>${esc(q.type === 'order' ? 'Przebieg wydarzeń' : q.q)}</th><td>${esc(ans(q))}</td></tr>`).join('')}${Q.some(q => q.proof) ? `<tr><th>Dowody wskazane przeciwko sprawcy</th><td>${(R.proofs || []).map(id => esc(c.ev[id] ? c.ev[id].title : id)).join('; ') || '—'}</td></tr>` : ''}</table>
    <p class="pr-score">Ocena zespołu: <b>${R.total}/100</b> · ranga: <b>${esc(R.rank)}</b> · ${c.clock ? `raport o ${fmtHM(nowMin(c, g))} (norma ${fmtHM(clockStart(c) + parMin(c, g))})` : `ruchy: ${g.actions}/${effPar(c, g)}`} · poziom: ${esc(diffOf(g).name)}</p>
    <div class="pr-sign">${g.players.map(p => `<div><span></span>${esc(p.name)}<small>${esc(role(p.role))}</small></div>`).join('')}</div>
    <p class="pr-foot">Wszystkie osoby, miejsca i zdarzenia są fikcyjne. Dokument wygenerowany przez grę ŚLAD.</p></div>`;
@@ -1549,7 +1636,9 @@ function printReport(c, g) {
 }
 
 /* ---------- instruktaż przed sprawą ---------- */
-function guideCards(mode, diff, clock) {
+const guideX = c => ({ warrants: !!(c && (c.warrants || []).length), phone: !!(c && c.evidence.some(e => e.phone)), charge: !!(c && c.report.questions.some(q => q.type === 'charge')) });
+function guideCards(mode, diff, clock, x) {
+  x = x || {};
   const phones = mode === 'phones'; const D = DIFFS[diff || 'sledczy'] || DIFFS.sledczy;
   const cards = [
    { k: 'Witajcie w wydziale', t: 'O co chodzi w tej grze', b: `<p>Jesteście zespołem śledczych. Dostajecie akta sprawy i macie ją rozwiązać: <b>kto, jak, kiedy i dlaczego</b>.</p><p>Na końcu składacie <b>akt oskarżenia</b> i każdy wniosek podpieracie dowodami. Nie ma limitu czasu ani losowości — wszystko, czego potrzebujecie, jest w aktach, miejscach i zeznaniach.</p><p class="g-tip">To planszówka do rozmowy. Ekran to tylko teczka z aktami — najważniejsze dzieje się między wami: czytajcie na głos, spierajcie się, notujcie, sprawdzajcie się nawzajem.</p>` },
@@ -1567,11 +1656,14 @@ function guideCards(mode, diff, clock) {
    { k: 'Gdy utkniecie', t: 'Trop i podpowiedzi', b: `<p><b>Żarówka</b> na górnym pasku daje <b>trop</b> od szefa wydziału — kierunek, w którym warto pójść teraz (${D.trop == null ? 'na poziomie Weteran tylko dzięki zdolności Koordynatora' : '−' + D.trop + ' pkt'}).</p><p>Przy zagadkach ${D.hints === 1 ? 'jest <b>jedna podpowiedź</b>' : `są <b>${podp(D.hints)}</b>, coraz bardziej konkretne`} (${D.hints === 1 ? '' : 'po '}−${D.hint} pkt).${D.hints >= 3 ? ' Trzecia praktycznie podaje rozwiązanie.' : ''}</p><p>Briefing i zadania sprawy znajdziecie zawsze w menu. Postęp zapisuje się sam — możecie przerwać i wrócić innego dnia.</p>` },
    { k: 'Finał', t: 'Akt oskarżenia', b: `<p>Gdy jesteście gotowi: <b>Analiza → Akt oskarżenia</b>. Odpowiadacie na pytania o sprawcę, sposób, czas, motyw i tło sprawy, układacie kolejność zdarzeń i wskazujecie <b>trzy dowody</b> przeciwko sprawcy.</p><p><b>Po podpisaniu raportu nie da się go zmienić.</b> Dostaniecie wynik 0–100, rangę, pełne rozwiązanie krok po kroku i epilog — a na końcu jedną decyzję, którą musicie podjąć jako zespół.</p><p>Wynik trafia do <b>Kroniki wydziału</b> razem z odznakami, a akt oskarżenia możecie wydrukować albo zapisać jako PDF.</p><p class="g-tip">Składajcie raport, gdy każdy wniosek umiecie podeprzeć dowodem — nie wtedy, gdy „pewnie tak było”.</p><p class="muted" style="font-size:.9em">I jeszcze jedno: w niektórych aktach ktoś zostawił obcą pieczęć z kluczem. Nie dotyczy sprawy. Zabezpieczajcie ją — Kronika podpowie, po co.</p>` },
   ];
+  if (x.charge) cards[cards.length - 1] = { k: 'Finał', t: 'Akt oskarżenia z rubrykami', b: `<p>W tej sprawie wiecie od początku, kto i jak to zrobił. Sąd tego nie wie. <b>Akt oskarżenia</b> (Analiza) ma rubryki: <b>motyw</b>, <b>możliwość</b>, <b>sposób</b> i <b>obalenie alibi</b>. Do każdej dołączacie do trzech dowodów.</p><p>Twardy dowód daje więcej niż poszlaka. Dowód, który nie ma nic wspólnego z rubryką, odejmuje punkty. <b>Rubryka bez żadnego dowodu oznacza, że prokurator odeśle akt</b> — a sprawca wyjdzie na wolność.</p><p>Są też zwykłe pytania i kolejność zdarzeń. Po podpisaniu nie da się niczego zmienić. Dostaniecie wynik 0–100, rangę, rozwiązanie krok po kroku i epilog.</p><p class="g-tip">Do każdej rubryki szukajcie dowodu, którego sprawca nie zdoła wytłumaczyć.</p>` };
+  if (x.warrants) cards.splice(cards.length - 3, 0, { k: 'Prokurator', t: 'Wnioski do prokuratora', b: `<p>Przeszukania domu, danych od operatora czy z banku nie zrobicie sami. Prosicie o nie prokuratora: <b>Analiza → Prokurator</b>.</p><p>Wybieracie wniosek i dołączacie <b>od jednego do trzech dowodów</b> jako uzasadnienie. Prokurator czyta tylko to, co mu dacie: zgodzi się albo odmówi i powie ogólnie, czego brakuje. Każdy wniosek to <b>jeden ruch</b>. Odrzucony możecie poprawić i złożyć jeszcze raz.</p><p class="g-tip">Nie każdy wniosek ma sens. Prokurator nie podpisze niczego tylko dlatego, że ktoś wydaje się wam podejrzany.</p>` });
+  if (x.phone) cards.splice(cards.length - 3, 0, { k: 'Telefon', t: 'Zabezpieczony telefon', b: `<p>Gdy zabezpieczycie czyjś telefon, w aktach przy nim pojawi się przycisk <b>Otwórz telefon</b>. Najpierw trzeba go odblokować: wpiszcie kod, jeśli go ustalicie, albo przekażcie telefon <b>biegłemu</b> — to kosztuje kilka ruchów.</p><p>Odblokowany telefon przeglądacie za darmo: wiadomości, połączenia, aplikacje, kosz. Żeby znalezisko wykorzystać w śledztwie, <b>dołączcie je do akt</b> — jeden ruch.</p><p class="g-tip">Błędny kod nic nie kosztuje, ale na ślepo go nie zgadniecie. Ktoś może wiedzieć, jakie kody ustawia właściciel.</p>` });
   if (clock) cards.splice(3, 0, { k: 'Zegar i mapa', t: 'W tej sprawie liczy się czas', b: `<p>Zamiast licznika ruchów na górnym pasku jest <b>zegar</b>. Każda czynność trwa: pytanie kilka minut, przeszukanie punktu dłużej, przejście szlakiem — tyle, ile pokazuje mapa. Zegar stoi, kiedy nic nie robicie, więc przerwa na obiad niczego nie zmienia.</p><p>O ustalonych godzinach dzieją się rzeczy, na które nie macie wpływu: zmienia się pogoda, przychodzą wyniki badań. Stuknijcie zegar, żeby zobaczyć plan dnia. Niektórych śladów nie da się zbadać po czasie — ale sprawę zawsze da się rozwiązać.</p><p>Na <b>mapie</b> (zakładka Miejsca) widzicie, gdzie jesteście. Przeszukujecie tylko miejsca w tym punkcie mapy i rozmawiacie tylko z osobami, które są obok.</p><p class="g-tip">Wynik zależy od godziny złożenia raportu. Planujcie trasę, zanim ruszycie w drogę.</p>` });
   return cards;
 }
 function ovGuide(o) {
-  const cards = guideCards(o.mode, o.diff, o.clock); const i = Math.max(0, Math.min(cards.length - 1, o.i || 0)); const cd = cards[i]; const last = i === cards.length - 1;
+  const cards = guideCards(o.mode, o.diff, o.clock, o.x); const i = Math.max(0, Math.min(cards.length - 1, o.i || 0)); const cd = cards[i]; const last = i === cards.length - 1;
   return { title: 'Jak grać', kicker: `Instruktaż · ${o.mode === 'phones' ? 'Telewizor + telefony' : 'Wspólny stół'}`, body: `
    <div class="g-dots">${cards.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-a="guide-go" data-i="${k}" aria-label="Karta ${k + 1}"></button>`).join('')}</div>
    <article class="paper g-card"><div class="eyebrow">${String(i + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')} · ${esc(cd.k)}</div><h2>${esc(cd.t)}</h2>${cd.b}</article>
@@ -1656,7 +1748,7 @@ const handlers = {
     if (!setupMode) return;
     S.games[c.id] = newGame(c, names, setupMode, setupDiff); save(); distRevealed = false; go(`gra/${c.id}/akta`);
     const mode = setupMode;
-    if (S.settings.guide !== false) setTimeout(() => openOv({ type: 'guide', mode, diff: setupDiff, i: 0, after: true, clock: !!c.clock }), 250);
+    if (S.settings.guide !== false) setTimeout(() => openOv({ type: 'guide', mode, diff: setupDiff, i: 0, after: true, clock: !!c.clock, x: guideX(c) }), 250);
     else if (mode === 'table') setTimeout(() => startMsg(variant(c, 'table'), S.games[c.id]), 250);
   },
   restart: el => { const id = el.dataset.id; if (!confirm('Zacząć sprawę od nowa? Obecny postęp zostanie usunięty.')) return; delete S.games[id]; save(); ovStack = []; renderOv(); go('sprawa/' + id); },
@@ -1674,7 +1766,7 @@ const handlers = {
   ask: el => { const { c, g } = ctx(); if (g.asked.includes(el.dataset.id)) return; doAsk(c, g, el.dataset.id); topOv().scrollEnd = true; rerender(); if (voicesOn() && c.voiceDir) { const q = c.q[el.dataset.id]; const L = g.log[q.person]; speak(L[L.length - 1].v); } },
   confront: el => openOv({ type: 'confront', id: el.dataset.id }),
   'confront-with': el => { const { c, g } = ctx(); doConfront(c, g, el.dataset.s, el.dataset.id); if (voicesOn() && c.voiceDir) { const L = g.log[c.stmt[el.dataset.s].person]; speak(L[L.length - 1].v); } let idx = ovStack.length - 1; while (idx > 0 && ovStack[idx].type !== 'confront') idx--; const n = ovStack.length - idx; ovStack = ovStack.slice(0, idx); history.go(-n); const o = topOv(); if (o && o.type === 'person') { o.mode = 'talk'; o.scrollEnd = true; } setTimeout(rerender, 30); },
-  'cf-tab': el => { const o = topOv(); if (!o || !(o.type === 'confront' || (o.type === 'person' && o.mode === 'show'))) return; o.cat = el.dataset.k; document.querySelectorAll('.cf-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === o.cat)); cfFilter(); },
+  'cf-tab': el => { const o = topOv(); if (!o || !(o.type === 'confront' || o.type === 'warrant' || (o.type === 'person' && o.mode === 'show'))) return; o.cat = el.dataset.k; document.querySelectorAll('.cf-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === o.cat)); cfFilter(); },
   'cf-preview': el => openOv({ type: 'ev', id: el.dataset.id, from: el.dataset.s, fromP: el.dataset.p }),
   show: el => { const { c, g } = ctx(); doShow(c, g, el.dataset.p, el.dataset.id); let idx = ovStack.length - 1; while (idx > 0 && ovStack[idx].type !== 'person') idx--; const n = ovStack.length - 1 - idx; const o = ovStack[idx]; o.mode = 'talk'; o.scrollEnd = true; if (n > 0) { ovStack = ovStack.slice(0, idx + 1); history.go(-n); } if (voicesOn() && c.voiceDir) { const L = g.log[el.dataset.p]; speak(L[L.length - 1].v); } setTimeout(rerender, 30); },
   'db-base': el => { const st = dbUI[el.dataset.k]; if (!st) return; st.base = el.dataset.b; st.res = null; st.err = null; dbRefresh(el.dataset.k); },
@@ -1687,6 +1779,21 @@ const handlers = {
   'db-rec': el => openOv({ type: 'dbrec', id: el.dataset.id, k: el.dataset.k }),
   'db-attach': el => { const { c, g } = ctx(); doAttach(c, g, el.dataset.id); rerender(); },
   puzzle: el => openOv({ type: 'puzzle', id: el.dataset.id }),
+  warrant: el => openOv({ type: 'warrant', id: el.dataset.id, picks: [] }),
+  wpick: el => { const o = topOv(); if (!o || o.type !== 'warrant') return; const id = el.dataset.id; const i = o.picks.indexOf(id); if (i >= 0) o.picks.splice(i, 1); else if (o.picks.length < 3) o.picks.push(id); else { toast('Najwyżej trzy dowody', 'Odznaczcie jeden, by wybrać inny', 'Wniosek'); return; } o.msg = null; const sc = $('.ov-body') ? $('.ov-body').scrollTop : 0; renderOv(); if ($('.ov-body')) $('.ov-body').scrollTop = sc; },
+  'warrant-go': el => { const { c, g } = ctx(); const o = topOv(); if (!o || o.type !== 'warrant') return; const r = doWarrant(c, g, el.dataset.id, o.picks); if (!r) return;
+    if (r.ok) { sfx('stamp'); toast(c.warrant[el.dataset.id].title, 'Zgoda prokuratora', 'Prokurator'); (c.warrant[el.dataset.id].gives || []).forEach((id, i) => setTimeout(() => toast(c.ev[id].title, c.ev[id].summary, 'Nowy dowód', id), 600 + i * 450)); o.msg = null; }
+    else { sfx('wrong'); o.msg = r.reason; } rerender(); const b = $('.ov-body'); if (b) b.scrollTop = 0; },
+  phone: el => openOv({ type: 'phone', id: el.dataset.id }),
+  'ph-key': el => { const { c, g } = ctx(); const o = topOv(); if (!o || o.type !== 'phone') return; o.pin = ((o.pin || '') + el.dataset.k).slice(0, 4); o.msg = null;
+    if (o.pin.length === 4) { const P = c.ev[o.id].phone; if (o.pin === P.pin) { o.pin = ''; phoneOpen(c, g, o.id, 'pin'); rerender(); return; } g.phones = g.phones || {}; const st = g.phones[o.id] = g.phones[o.id] || {}; st.tries = (st.tries || 0) + 1; save(); o.pin = ''; o.msg = 'Błędny kod'; sfx('wrong'); }
+    renderOv(); },
+  'ph-del': () => { const o = topOv(); if (!o || o.type !== 'phone') return; o.pin = (o.pin || '').slice(0, -1); renderOv(); },
+  'ph-expert': el => { const { c, g } = ctx(); const P = c.ev[el.dataset.id].phone; if (!confirm(`Przekazać telefon biegłemu? To ${P.expert} ruchy.`)) return; g.actions += P.expert; if (c.clock) clockAdvance(c, g, P.expertMin || 120); phoneOpen(c, g, el.dataset.id, 'expert'); rerender(); },
+  'ph-app': el => { const o = topOv(); o.app = el.dataset.id; o.item = null; renderOv(); },
+  'ph-item': el => { const o = topOv(); o.item = el.dataset.id; renderOv(); },
+  'ph-back': () => { const o = topOv(); if (o.item) o.item = null; else o.app = null; renderOv(); },
+  'ph-attach': el => { const { c, g } = ctx(); const id = el.dataset.id; if (known(g, id) || !c.phoneItem[id] || !has(g, c, 'ph:' + c.phoneItem[id].phone)) return; spend(c, g, 'attach'); gain(g, c, [id]); save(); rerender(); },
   'puzzle-from-spot': el => { const { c, g } = ctx(); const pz = c.puzzle[el.dataset.id]; if (puzzleVisible(c, g, pz)) openOv({ type: 'puzzle', id: pz.id }); else openOv({ type: 'msg', title: pz.title, kicker: 'Za mało danych', body: '<p>Na razie nie macie materiałów, które pozwoliłyby się do tego zabrać. Szukajcie dalej.</p>' }); },
   dial: el => { const id = el.dataset.id, i = +el.dataset.i; const { c } = ctx(); const max = c.puzzle[id].input === 'time' && i === 0 ? 3 : c.puzzle[id].input === 'time' && i === 2 ? 6 : 10; dialVals[id][i] = (dialVals[id][i] + +el.dataset.d + max) % max; renderOv(); },
   solve: el => { const { c, g } = ctx(); const msg = doSolve(c, g, el.dataset.id); const o = topOv(); o.msg = msg; rerender(); },
@@ -1709,6 +1816,7 @@ const handlers = {
   rmulti: el => { const { g } = ctx(); const a = g.draft.answers[el.dataset.q] = g.draft.answers[el.dataset.q] || []; const i = a.indexOf(el.dataset.k); if (i >= 0) a.splice(i, 1); else a.push(el.dataset.k); save(); render(); },
   ropt: el => { const { g } = ctx(); g.draft.answers[el.dataset.q] = el.dataset.k; save(); render(); },
   rproof: el => { const { g } = ctx(); const p = g.draft.proofs; const id = el.dataset.id; const i = p.indexOf(id); if (i >= 0) p.splice(i, 1); else if (p.length < +el.dataset.max) p.push(id); else toast('Limit dowodów', 'Odznacz jeden, by wybrać inny', 'Raport'); save(); render(); },
+  rcharge: el => { const { g } = ctx(); const d = g.draft; d.charge = d.charge || {}; const a = d.charge[el.dataset.q] = d.charge[el.dataset.q] || []; const id = el.dataset.id; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < +el.dataset.max) a.push(id); else { toast('Limit dowodów', 'Odznaczcie jeden, by wybrać inny', 'Akt oskarżenia'); return; } save(); render(); },
   rord: el => { const { g } = ctx(); const o = g.draft.order; const i = +el.dataset.i, j = i + +el.dataset.d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; save(); render(); },
   submit: () => { const { c, g } = ctx(); if (!confirm('Złożyć raport? Nie będzie można go zmienić.')) return; g.report = score(c, g); g.phase = 'done'; addChronicle(c, g); save(); sfx('stamp'); go(`gra/${c.id}/wynik`); },
   decide: el => { const { g } = ctx(); g.report.decision = el.dataset.id; save(); render(); },
@@ -1732,7 +1840,7 @@ const handlers = {
   'voices-toggle': () => { S.settings.voices = !voicesOn(); save(); if (!voicesOn()) stopVoice(); renderOv(); },
   power: el => { const { g } = ctx(); const P = POWERS[el.dataset.role]; if (!P || (g.used || {})[el.dataset.role]) return; if (P.kind === 'par') { g.used[el.dataset.role] = true; g.parBonus = (g.parBonus || 0) + 3; toast(P.name, ctx().c.clock ? `Norma czasu +${fmtDur(3 * (ctx().c.clock.unit || 10))}` : 'Norma ruchów +3', 'Rola'); } else { g.armed = P.kind; toast(P.name, 'Zadziała przy następnej pasującej akcji', 'Rola'); } save(); render(); },
   'power-off': () => { const { g } = ctx(); g.armed = null; save(); render(); },
-  'to-report': () => { const { c, g } = ctx(); if (g.mode === 'phones' && !g.vote) openOv({ type: 'msg', title: 'Najpierw głosowanie?', kicker: 'Przed aktem oskarżenia', body: `<p>Zanim podpiszecie raport, sprawdźcie, czy cały zespół myśli to samo. Głosowanie zajmie minutę.</p><div class="row-actions"><button class="btn" data-a="vote">Głosujemy</button><button class="btn ghost" data-a="report-go">Pomiń — prosto do raportu</button></div>` }); else go(`gra/${c.id}/raport`); },
+  'to-report': () => { const { c, g } = ctx(); if (g.mode === 'phones' && !g.vote && c.report.questions.some(q => q.id === 'r-who')) openOv({ type: 'msg', title: 'Najpierw głosowanie?', kicker: 'Przed aktem oskarżenia', body: `<p>Zanim podpiszecie raport, sprawdźcie, czy cały zespół myśli to samo. Głosowanie zajmie minutę.</p><div class="row-actions"><button class="btn" data-a="vote">Głosujemy</button><button class="btn ghost" data-a="report-go">Pomiń — prosto do raportu</button></div>` }); else go(`gra/${c.id}/raport`); },
   'report-go': () => { const { c } = ctx(); ovStack = []; renderOv(); go(`gra/${c.id}/raport`); },
   vote: () => { if (ovStack.length) { ovStack = [{ type: 'vote', st: 0 }]; renderOv(); } else openOv({ type: 'vote', st: 0 }); },
   'vote-go': () => { const o = topOv(); o.st = 1; renderOv(); let n = 3; const tick = () => { const el = $('#votecount'); if (!el) return; if (n > 1) { n--; el.textContent = n; sfx('paper'); setTimeout(tick, 900); } else { o.st = 2; renderOv(); sfx('stamp'); } }; setTimeout(tick, 900); },
@@ -1760,11 +1868,11 @@ const handlers = {
   },
   'print-report': () => { const { c, g } = ctx(); if (g && g.report) printReport(c, g); },
   voice: el => { if (window.__voice && !window.__voice.paused && el.classList.contains('on')) { stopVoice(); return; } const L = el.querySelector('.vl'), T0 = L && (L.dataset.t || (L.dataset.t = L.textContent)); speak(el.dataset.src); const v = window.__voice; if (!v) return; el.classList.add('on'); if (L) L.textContent = 'Zatrzymaj briefing'; const off = () => { el.classList.remove('on'); if (L) L.textContent = T0; }; const t0 = voTok; const chk = setInterval(() => { if (voTok !== t0 || !window.__voice || window.__voice.paused) { clearInterval(chk); off(); } }, 300); },
-  'show-guide': () => { const { c, g } = ctx(); ovStack.pop(); history.back(); setTimeout(() => openOv({ type: 'guide', mode: g.mode === 'table' ? 'table' : 'phones', diff: g.diff, i: 0, clock: !!(c && c.clock) }), 60); },
+  'show-guide': () => { const { c, g } = ctx(); ovStack.pop(); history.back(); setTimeout(() => openOv({ type: 'guide', mode: g.mode === 'table' ? 'table' : 'phones', diff: g.diff, i: 0, clock: !!(c && c.clock), x: guideX(c) }), 60); },
   'guide-go': el => { const o = topOv(); if (o && o.type === 'guide') { o.i = +el.dataset.i; renderOv(); const b = $('.ov-body'); if (b) b.scrollTop = 0; } },
   'guide-off': () => { S.settings.guide = false; save(); handlers['guide-end'](); },
   'guide-end': () => { const o = topOv(); ovStack.pop(); history.back(); setTimeout(renderOv, 0); if (o && o.after) { const { c, g } = ctx(); if (c && g && g.mode === 'table' && g.phase === 'play') setTimeout(() => startMsg(c, g), 120); } },
-  'show-brief': () => { const { c } = ctx(); openOv({ type: 'msg', title: c.title, kicker: 'Briefing', body: `<article class="paper brief"><p class="lead">${esc(c.intro.lead)}</p>${c.intro.brief.map(p => `<p>${esc(p)}</p>`).join('')}<h4>Zadanie zespołu</h4><ol>${c.intro.task.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h4>Zasady</h4><ul>${c.intro.rules.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>` }); },
+  'show-brief': () => { const { c } = ctx(); openOv({ type: 'msg', title: c.title, kicker: 'Briefing', body: `${prologueHTML(c)}<article class="paper brief"><p class="lead">${esc(c.intro.lead)}</p>${c.intro.brief.map(p => `<p>${esc(p)}</p>`).join('')}<h4>Zadanie zespołu</h4><ol>${c.intro.task.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h4>Zasady</h4><ul>${c.intro.rules.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>` }); },
   export: async () => { const name = `slad-zapis-${new Date().toISOString().slice(0, 10)}.json`; const blob = new Blob([JSON.stringify({ app: 'slad', version: VERSION, exported: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
     try { const file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Zapis ŚLAD' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `slad-zapis-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); },

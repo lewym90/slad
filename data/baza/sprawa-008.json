@@ -1,0 +1,329 @@
+{
+ "osoby": [
+  {
+   "id": "O-008-mal",
+   "nazwisko": "Malewski",
+   "imiona": [
+    "Konrad",
+    "Józef"
+   ],
+   "pesel": "72050341815",
+   "plec": "M",
+   "urodzony": "1972-05-03",
+   "miejsceUr": "Poznań",
+   "ojciec": "Józef",
+   "matka": "Irena",
+   "adres": "ul. Wołyńska 14, 60-637 Poznań",
+   "dowod": {
+    "nr": "CDP 240518",
+    "wydany": "2020-03-11",
+    "wazny": "2030-03-11",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "żonaty",
+   "malzonek": {
+    "pesel": "76092153700",
+    "nazwisko": "Malewska",
+    "imie": "Ewelina"
+   },
+   "neutral": true
+  },
+  {
+   "id": "O-008-ewe",
+   "nazwisko": "Malewska",
+   "imiona": [
+    "Ewelina",
+    "Anna"
+   ],
+   "pesel": "76092153700",
+   "plec": "K",
+   "urodzony": "1976-09-21",
+   "miejsceUr": "Gniezno",
+   "ojciec": "Stanisław",
+   "matka": "Danuta",
+   "adres": "ul. Wołyńska 14, 60-637 Poznań",
+   "dowod": {
+    "nr": "CDP 241377",
+    "wydany": "2020-06-02",
+    "wazny": "2030-06-02",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "zamężna",
+   "rodowe": "Konieczna",
+   "malzonek": {
+    "pesel": "72050341815",
+    "nazwisko": "Malewski",
+    "imie": "Konrad"
+   },
+   "neutral": true
+  },
+  {
+   "id": "O-008-olga",
+   "nazwisko": "Rudnicka",
+   "imiona": [
+    "Olga",
+    "Maria"
+   ],
+   "pesel": "79030826403",
+   "plec": "K",
+   "urodzony": "1979-03-08",
+   "miejsceUr": "Kraków",
+   "ojciec": "Andrzej",
+   "matka": "Elżbieta",
+   "adres": "ul. Mostowa 6/4, 61-854 Poznań",
+   "dowod": {
+    "nr": "CDP 437204",
+    "wydany": "2018-10-22",
+    "wazny": "2028-10-22",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "rozwiedziona",
+   "zgon": "2027-02-11",
+   "neutral": true
+  },
+  {
+   "id": "O-008-nat",
+   "nazwisko": "Wierzbińska",
+   "imiona": [
+    "Natalia"
+   ],
+   "pesel": "95111768202",
+   "plec": "K",
+   "urodzony": "1995-11-17",
+   "miejsceUr": "Konin",
+   "ojciec": "Marek",
+   "matka": "Beata",
+   "adres": "os. Jagiellońskie 4/31, 61-229 Poznań",
+   "dowod": {
+    "nr": "CDP 352916",
+    "wydany": "2022-01-18",
+    "wazny": "2032-01-18",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "panna",
+   "neutral": true
+  },
+  {
+   "id": "O-008-kuba",
+   "nazwisko": "Sarna",
+   "imiona": [
+    "Jakub",
+    "Piotr"
+   ],
+   "pesel": "99070239515",
+   "plec": "M",
+   "urodzony": "1999-07-02",
+   "miejsceUr": "Leszno",
+   "ojciec": "Piotr",
+   "matka": "Agnieszka",
+   "adres": "ul. Głogowska 50/8, 60-736 Poznań",
+   "dowod": {
+    "nr": "CDP 955410",
+    "wydany": "2023-05-09",
+    "wazny": "2033-05-09",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "kawaler",
+   "neutral": true
+  },
+  {
+   "id": "O-008-kal",
+   "nazwisko": "Kaliszan",
+   "imiona": [
+    "Ryszard"
+   ],
+   "pesel": "65012574114",
+   "plec": "M",
+   "urodzony": "1965-01-25",
+   "miejsceUr": "Poznań",
+   "ojciec": "Edmund",
+   "matka": "Halina",
+   "adres": "ul. Grunwaldzka 88/2, 60-311 Poznań",
+   "dowod": {
+    "nr": "CDP 730682",
+    "wydany": "2017-04-04",
+    "wazny": "2027-04-04",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "wdowiec",
+   "neutral": true
+  },
+  {
+   "id": "O-008-gru",
+   "nazwisko": "Gruszka",
+   "imiona": [
+    "Tadeusz"
+   ],
+   "pesel": "68041115619",
+   "plec": "M",
+   "urodzony": "1968-04-11",
+   "miejsceUr": "Września",
+   "ojciec": "Zenon",
+   "matka": "Krystyna",
+   "adres": "ul. Dąbrowskiego 120/9, 60-577 Poznań",
+   "dowod": {
+    "nr": "CDP 133849",
+    "wydany": "2019-02-25",
+    "wazny": "2029-02-25",
+    "organ": "Prezydent Miasta Poznania"
+   },
+   "stan": "żonaty",
+   "neutral": true
+  },
+  {
+   "id": "O-008-mal2",
+   "nazwisko": "Malewski",
+   "imiona": [
+    "Konrad"
+   ],
+   "pesel": "91081482313",
+   "plec": "M",
+   "urodzony": "1991-08-14",
+   "miejsceUr": "Gdynia",
+   "ojciec": "Ryszard",
+   "matka": "Joanna",
+   "adres": "ul. Świętojańska 71/3, 81-389 Gdynia",
+   "dowod": {
+    "nr": "GAX 521573",
+    "wydany": "2021-09-30",
+    "wazny": "2031-09-30",
+    "organ": "Prezydent Miasta Gdyni"
+   },
+   "stan": "kawaler",
+   "neutral": true
+  },
+  {
+   "id": "O-008-olga2",
+   "nazwisko": "Rudnicka",
+   "imiona": [
+    "Olga"
+   ],
+   "pesel": "84120190702",
+   "plec": "K",
+   "urodzony": "1984-12-01",
+   "miejsceUr": "Lublin",
+   "ojciec": "Tomasz",
+   "matka": "Ewa",
+   "adres": "ul. Narutowicza 33/5, 20-016 Lublin",
+   "dowod": {
+    "nr": "DLU 162058",
+    "wydany": "2020-12-14",
+    "wazny": "2030-12-14",
+    "organ": "Prezydent Miasta Lublin"
+   },
+   "stan": "zamężna",
+   "neutral": true
+  },
+  {
+   "id": "O-008-kal2",
+   "nazwisko": "Kaliszan",
+   "imiona": [
+    "Michał"
+   ],
+   "pesel": "90060957217",
+   "plec": "M",
+   "urodzony": "1990-06-09",
+   "miejsceUr": "Września",
+   "ojciec": "Ryszard",
+   "matka": "Teresa",
+   "adres": "ul. Kościuszki 9/2, 62-300 Września",
+   "dowod": {
+    "nr": "CDP 649920",
+    "wydany": "2021-07-07",
+    "wazny": "2031-07-07",
+    "organ": "Starosta Wrzesiński"
+   },
+   "stan": "żonaty",
+   "neutral": true
+  }
+ ],
+ "pojazdy": [
+  {
+   "id": "V-008-mal",
+   "nr": "PO 4KM71",
+   "vin": "YV1LFA2C1K1482755",
+   "marka": "Volvo",
+   "model": "XC90",
+   "rok": 2019,
+   "kolor": "ciemnoszary metalik",
+   "rodzaj": "samochód osobowy",
+   "wlasciciel": {
+    "typ": "osoba",
+    "nazwa": "Konrad Malewski",
+    "pesel": "72050341815",
+    "adres": "ul. Wołyńska 14, 60-637 Poznań"
+   },
+   "rejestracja": "2019-04-26",
+   "oc": {
+    "ubezpieczyciel": "Warta SA",
+    "do": "2027-04-25"
+   },
+   "badanie": "2027-04-18",
+   "status": "zarejestrowany",
+   "neutral": true
+  }
+ ],
+ "firmy": [
+  {
+   "id": "F-008-lessar",
+   "krs": "0000187443",
+   "nip": "7781425636",
+   "regon": "634920517",
+   "nazwa": "GALERIA LESSAR SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+   "forma": "spółka z ograniczoną odpowiedzialnością",
+   "adres": "ul. Wodna 12, 61-781 Poznań",
+   "dataWpisu": "2004-02-16",
+   "kapital": "50 000 zł",
+   "zarzad": [
+    {
+     "funkcja": "PREZES ZARZĄDU",
+     "nazwisko": "MALEWSKI",
+     "imiona": "KONRAD JÓZEF",
+     "pesel": "72050341815"
+    }
+   ],
+   "wspolnicy": [
+    {
+     "nazwa": "KONRAD JÓZEF MALEWSKI",
+     "udzialy": "100 udziałów o łącznej wartości 50 000 zł"
+    }
+   ],
+   "pkd": [
+    "47.78.Z Sprzedaż detaliczna pozostałych nowych wyrobów prowadzona w wyspecjalizowanych sklepach",
+    "47.79.Z Sprzedaż detaliczna artykułów używanych prowadzona w wyspecjalizowanych sklepach",
+    "90.04.Z Działalność obiektów kulturalnych"
+   ],
+   "status": "aktywny",
+   "neutral": true
+  }
+ ],
+ "ksiegi": [
+  {
+   "id": "K-008-mal",
+   "nr": "PO1P/00214876/8",
+   "typ": "działka zabudowana",
+   "polozenie": "ul. Wołyńska 14, 60-637 Poznań",
+   "opis": "Działka nr 57/3, obręb Sołacz, pow. 912 m², budynek mieszkalny jednorodzinny z 1936 r., dwie kondygnacje nadziemne, garaż w budynku",
+   "wlasciciele": [
+    {
+     "nazwa": "Konrad Józef Malewski",
+     "pesel": "72050341815",
+     "udzial": "wspólność ustawowa majątkowa małżeńska"
+    },
+    {
+     "nazwa": "Ewelina Anna Malewska",
+     "pesel": "76092153700",
+     "udzial": "wspólność ustawowa majątkowa małżeńska"
+    }
+   ],
+   "podstawa": "umowa sprzedaży, akt notarialny Rep. A nr 3381/2011",
+   "ostrzezenia": [
+    "Wzmianka: wniosek komornika sądowego przy Sądzie Rejonowym Poznań-Grunwald i Jeżyce w Poznaniu o wpis ostrzeżenia o wszczęciu egzekucji z nieruchomości, sygn. akt Km 412/26 (wpłynął 21.01.2027)"
+   ],
+   "hipoteki": [
+    "Hipoteka umowna do kwoty 1 800 000 zł na rzecz Bank Warta Kredyt S.A. — zabezpieczenie kredytu z dnia 14.03.2019 r."
+   ],
+   "case": "008"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /* ŚLAD — Service Worker: offline po pierwszym uruchomieniu. */
-const VERSION = '2.18.5';
+const VERSION = '2.19.0';
 const CACHE = 'slad-' + VERSION;
 const CORE = [
   './',
@@ -16,6 +16,7 @@ const CORE = [
   './data/baza/sprawa-005.json',
   './data/baza/sprawa-006.json',
   './data/baza/sprawa-007.json',
+  './data/baza/sprawa-008.json',
   './data/baza/uniwersum.json',
   './cases/001.json',
   './cases/002.json',

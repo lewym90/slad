@@ -1,0 +1,75 @@
+{
+ "graphics": [
+  "Plansza A — portrety (potnę na 6)",
+  "Plansza B — dowody (potnę na 6)",
+  "Kadr z kamery — cień",
+  "Pracownia (oględziny)",
+  "Sala wystawowa (oględziny)",
+  "Korytarz zaplecza",
+  "Biuro galerii",
+  "Sala balowa hotelu",
+  "Dom Malewskich",
+  "Laboratorium",
+  "Grafika tytułowa"
+ ],
+ "videos": [
+  "008-intro.mp4",
+  "008-bt-sms.mp4",
+  "008-bt-bts.mp4",
+  "008-bt-route.mp4",
+  "008-bt-shoe.mp4"
+ ],
+ "sounds": [
+  "ambient",
+  "narrator-brief",
+  "008-mal-008-mal-1.wav",
+  "008-mal-008-mal-2.wav",
+  "008-mal-008-mal-3.wav",
+  "008-mal-008-mal-4.wav",
+  "008-mal-008-mal-5.wav",
+  "008-ewe-008-ewe-1.wav",
+  "008-ewe-008-ewe-2.wav",
+  "008-ewe-008-ewe-3.wav",
+  "008-nat-008-nat-1.wav",
+  "008-nat-008-nat-2.wav",
+  "008-nat-008-nat-3.wav",
+  "008-kuba-008-kuba-1.wav",
+  "008-kuba-008-kuba-2.wav",
+  "008-kuba-008-kuba-3.wav",
+  "008-kal-008-kal-1.wav",
+  "008-kal-008-kal-2.wav",
+  "008-kal-008-kal-3.wav",
+  "008-gru-008-gru-1.wav",
+  "008-gru-008-gru-2.wav",
+  "008-gru-008-gru-3.wav"
+ ],
+ "cut": {
+  "portraits": [
+   "mal",
+   "ewe",
+   "nat",
+   "kuba",
+   "kal",
+   "gru"
+  ],
+  "evidence": [
+   "e12:dancer",
+   "e15:print",
+   "e24:shoes",
+   "e25:hat",
+   "e19:wedding",
+   "e11:painting"
+  ],
+  "single": {
+   "x6": "shadow",
+   "studio": "places/008-studio",
+   "hall": "places/008-hall",
+   "back": "places/008-back",
+   "office": "places/008-office",
+   "hotel": "places/008-hotel",
+   "home": "places/008-home",
+   "lab": "places/008-lab",
+   "keyart": "art/008-keyart"
+  }
+ }
+}

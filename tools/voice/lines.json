@@ -2760,5 +2760,521 @@
     "spoken": "Baza, tu Mglista. Minus dwadzieścia dwa, wiatr ucichł, wszystko gra. Następna łączność o szóstej. Bez odbioru."
    }
   ]
+ },
+ "008-mal": {
+  "name": "Konrad Malewski",
+  "lines": [
+   {
+    "id": "m-q1",
+    "kind": "q",
+    "text": "Na gali Fundacji „Sztuka Pomaga” w hotelu Atrium Warta, od wpół do ósmej do jedenastej. O wpół do dziesiątej przemawiałem jako mecenas wieczoru, potem prowadziłem licytację. Stu pięćdziesięciu świadków. Z hotelu nie wychodziłem.",
+    "spoken": "Na gali Fundacji „Sztuka Pomaga” w hotelu Atrium Warta, od wpół do ósmej do jedenastej. O wpół do dziesiątej przemawiałem jako mecenas wieczoru, potem prowadziłem licytację. Stu pięćdziesięciu świadków. Z hotelu nie wychodziłem."
+   },
+   {
+    "id": "m-q2",
+    "kind": "q",
+    "text": "To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te stopnie są śliskie jak lód.",
+    "spoken": "To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te stopnie są śliskie jak lód."
+   },
+   {
+    "id": "m-q3",
+    "kind": "q",
+    "text": "Nie mam pojęcia. Opinię miała przekazać panu Kaliszanowi w piątek, ja dowiedziałbym się od niego. Obraz ma pełną dokumentację, nie widziałem powodu do niepokoju.",
+    "spoken": "Nie mam pojęcia. Opinię miała przekazać panu Kaliszanowi w piątek, ja dowiedziałbym się od niego. Obraz ma pełną dokumentację, nie widziałem powodu do niepokoju."
+   },
+   {
+    "id": "m-q4",
+    "kind": "q",
+    "text": "Ubezpieczyciel. Obraz wart półtora miliona nie wyjeżdża z galerii bez konwoju. Olga przychodziła do nas od poniedziałku i dostała kartę gościa.",
+    "spoken": "Ubezpieczyciel. Obraz wart półtora miliona nie wyjeżdża z galerii bez konwoju. Olga przychodziła do nas od poniedziałku i dostała kartę gościa."
+   },
+   {
+    "id": "m-q5",
+    "kind": "q",
+    "text": "Natalia musiała mi powiedzieć. Rano, przez telefon. Była roztrzęsiona, mówiła dużo.",
+    "spoken": "Natalia musiała mi powiedzieć. Rano, przez telefon. Była roztrzęsiona, mówiła dużo."
+   },
+   {
+    "id": "m-q6",
+    "kind": "q",
+    "text": "Nie pilnuję cudzych telefonów. Może ktoś go jej ukradł? Może sama gdzieś wyszła? Ja byłem wtedy na gali, między ludźmi.",
+    "spoken": "Nie pilnuję cudzych telefonów. Może ktoś go jej ukradł? Może sama gdzieś wyszła? Ja byłem wtedy na gali, między ludźmi."
+   },
+   {
+    "id": "m-q7",
+    "kind": "q",
+    "text": "Bez adwokata? Nie sądzę. Jeżeli prokurator chce czytać moje prywatne wiadomości, niech to zrobi przez biegłego.",
+    "spoken": "Bez adwokata? Nie sądzę. Jeżeli prokurator chce czytać moje prywatne wiadomości, niech to zrobi przez biegłego."
+   },
+   {
+    "id": "m-q8",
+    "kind": "q",
+    "text": "Bo był brudny. W czwartek padał śnieg, a ja stałem na dworze z telefonem przy uchu. Zawsze oddaję płaszcze do pralni.",
+    "spoken": "Bo był brudny. W czwartek padał śnieg, a ja stałem na dworze z telefonem przy uchu. Zawsze oddaję płaszcze do pralni."
+   },
+   {
+    "id": "m-l0",
+    "kind": "break",
+    "text": "No to może ktoś inny. Policjant przed galerią. Albo sam się domyśliłem — tam zawsze stoi ta drabina, Olga sięgała po nią codziennie. Doprawdy, łapiecie mnie za słówka.",
+    "spoken": "No to może ktoś inny. Policjant przed galerią. Albo sam się domyśliłem — tam zawsze stoi ta drabina, Olga sięgała po nią codziennie. Doprawdy, łapiecie mnie za słówka."
+   },
+   {
+    "id": "m-l1",
+    "kind": "break",
+    "text": "Wyszedłem na chwilę przed hotel. Zadzwonił klient z Nowego Jorku, a w sali grała muzyka. Stałem pod daszkiem przy bocznym wejściu, może kwadrans. Nie przyszło mi do głowy, że to ważne.",
+    "spoken": "Wyszedłem na chwilę przed hotel. Zadzwonił klient z Nowego Jorku, a w sali grała muzyka. Stałem pod daszkiem przy bocznym wejściu, może kwadrans. Nie przyszło mi do głowy, że to ważne."
+   },
+   {
+    "id": "m-l2",
+    "kind": "break",
+    "text": "Dobrze. Nie było żadnego telefonu. Wyszedłem, bo nie mogłem tam usiedzieć. Ta sprzedaż się sypała, a ja za godzinę miałem mówić o mecenacie. Chodziłem po mieście, wokół kwartału. Nie chciałem, żeby żona wiedziała, w jakim jestem stanie.",
+    "spoken": "Dobrze. Nie było żadnego telefonu. Wyszedłem, bo nie mogłem tam usiedzieć. Ta sprzedaż się sypała, a ja za godzinę miałem mówić o mecenacie. Chodziłem po mieście, wokół kwartału. Nie chciałem, żeby żona wiedziała, w jakim jestem stanie."
+   },
+   {
+    "id": "m-l3",
+    "kind": "break",
+    "text": "Byłem pod galerią. Chciałem prosić Olgę, żeby wstrzymała opinię o tydzień, choćby o kilka dni. Stałem na podwórzu przed tylnymi drzwiami… i nie zapukałem. Zawróciłem.",
+    "spoken": "Byłem pod galerią. Chciałem prosić Olgę, żeby wstrzymała opinię o tydzień, choćby o kilka dni. Stałem na podwórzu przed tylnymi drzwiami… i nie zapukałem. Zawróciłem."
+   },
+   {
+    "id": "m-l4",
+    "kind": "break",
+    "text": "Wszedłem. Olga mi otworzyła. Rozmawialiśmy w pracowni pięć minut, może sześć. Odmówiła. Powiedziała, że jutro o dziesiątej opinia trafi do Kaliszana, i odwróciła się do obrazu. Wyszedłem. Kiedy wychodziłem, żyła.",
+    "spoken": "Wszedłem. Olga mi otworzyła. Rozmawialiśmy w pracowni pięć minut, może sześć. Odmówiła. Powiedziała, że jutro o dziesiątej opinia trafi do Kaliszana, i odwróciła się do obrazu. Wyszedłem. Kiedy wychodziłem, żyła."
+   },
+   {
+    "id": "m-l5",
+    "kind": "break",
+    "text": "Literki w wiadomościach, kroki w telefonie, nadajniki… Naprawdę myślicie, że sąd w to uwierzy? Ta rozmowa jest skończona. Od tej chwili mówię wyłącznie w obecności adwokata.",
+    "spoken": "Literki w wiadomościach, kroki w telefonie, nadajniki… Naprawdę myślicie, że sąd w to uwierzy? Ta rozmowa jest skończona. Od tej chwili mówię wyłącznie w obecności adwokata."
+   },
+   {
+    "id": "m-l6",
+    "kind": "break",
+    "text": "Dzwoniła o szóstej. Mówiła o jakimś pigmencie, o bieli tytanowej. Nie uwierzyłem. Jedna rzeczoznawczyni przeciwko pełnej dokumentacji? Zamówiłbym drugą opinię i byłoby po sprawie.",
+    "spoken": "Dzwoniła o szóstej. Mówiła o jakimś pigmencie, o bieli tytanowej. Nie uwierzyłem. Jedna rzeczoznawczyni przeciwko pełnej dokumentacji? Zamówiłbym drugą opinię i byłoby po sprawie."
+   },
+   {
+    "id": "m-s1",
+    "kind": "show",
+    "text": "Renomowana pracownia. Prezes Ancel osobiście podpisał ekspertyzę. Proszę zapytać we Wrocławiu, kogo chcecie.",
+    "spoken": "Renomowana pracownia. Prezes Ancel osobiście podpisał ekspertyzę. Proszę zapytać we Wrocławiu, kogo chcecie."
+   },
+   {
+    "id": "m-s2",
+    "kind": "show",
+    "text": "„Tancerka”, brąz, około tysiąc dziewięćset dwudziestego piątego roku. Piękna rzecz. Przepraszam, ale jaki to ma związek z Olgą?",
+    "spoken": "„Tancerka”, brąz, około tysiąc dziewięćset dwudziestego piątego roku. Piękna rzecz. Przepraszam, ale jaki to ma związek z Olgą?"
+   },
+   {
+    "id": "m-s3",
+    "kind": "show",
+    "text": "Moje buty. W czwartek byłem w nich na gali, owszem. Pół Poznania chodzi w takich.",
+    "spoken": "Moje buty. W czwartek byłem w nich na gali, owszem. Pół Poznania chodzi w takich."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "Pytajcie śmiało. Nie mam nic do ukrycia.",
+    "spoken": "Pytajcie śmiało. Nie mam nic do ukrycia."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Z całym szacunkiem, to nieporozumienie.",
+    "spoken": "Z całym szacunkiem, to nieporozumienie."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Chętnie pomogę, ale nie pozwolę się obrażać.",
+    "spoken": "Chętnie pomogę, ale nie pozwolę się obrażać."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Nie rozumiem, co to ma ze mną wspólnego.",
+    "spoken": "Nie rozumiem, co to ma ze mną wspólnego."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Proszę mi wybaczyć, ale nic mi to nie mówi.",
+    "spoken": "Proszę mi wybaczyć, ale nic mi to nie mówi."
+   }
+  ]
+ },
+ "008-ewe": {
+  "name": "Ewelina Malewska",
+  "lines": [
+   {
+    "id": "ew-q1",
+    "kind": "q",
+    "text": "Na kilka minut, na telefon. Ciągle dzwonią do niego klienci, nawet wieczorami. Wrócił, zjedliśmy kolację, potem przemawiał. Wszyscy go widzieli.",
+    "spoken": "Na kilka minut, na telefon. Ciągle dzwonią do niego klienci, nawet wieczorami. Wrócił, zjedliśmy kolację, potem przemawiał. Wszyscy go widzieli."
+   },
+   {
+    "id": "ew-q2",
+    "kind": "q",
+    "text": "Konrad nigdy nie oddaje płaszcza do szatni. Odkąd w Wiedniu zginął mu kaszmirowy, wiesza go na oparciu krzesła. Kapelusz też.",
+    "spoken": "Konrad nigdy nie oddaje płaszcza do szatni. Odkąd w Wiedniu zginął mu kaszmirowy, wiesza go na oparciu krzesła. Kapelusz też."
+   },
+   {
+    "id": "ew-q3",
+    "kind": "q",
+    "text": "Wróciliśmy przed północą. Ja się położyłam, a Konrad wyszedł jeszcze z psem nad Wartę, jak co wieczór. Wrócił po godzinie.",
+    "spoken": "Wróciliśmy przed północą. Ja się położyłam, a Konrad wyszedł jeszcze z psem nad Wartę, jak co wieczór. Wrócił po godzinie."
+   },
+   {
+    "id": "ew-q4",
+    "kind": "q",
+    "text": "Konrad nie przynosi pracy do domu. Wiem tylko, że ostatni rok był trudny. Sprzedaż tego pejzażu miała wszystko wyprostować.",
+    "spoken": "Konrad nie przynosi pracy do domu. Wiem tylko, że ostatni rok był trudny. Sprzedaż tego pejzażu miała wszystko wyprostować."
+   },
+   {
+    "id": "e-l1",
+    "kind": "break",
+    "text": "Nie było go ponad pół godziny. Wyszedł przed dziewiątą, pisałam do niego dwa razy, a on nie odpisywał. Wrócił kwadrans po dziewiątej, przemoczony, i powiedział, że rozmawiał z Nowym Jorkiem na dworze. Nie chciałam, żebyście pomyśleli… On by nikogo nie skrzywdził.",
+    "spoken": "Nie było go ponad pół godziny. Wyszedł przed dziewiątą, pisałam do niego dwa razy, a on nie odpisywał. Wrócił kwadrans po dziewiątej, przemoczony, i powiedział, że rozmawiał z Nowym Jorkiem na dworze. Nie chciałam, żebyście pomyśleli… On by nikogo nie skrzywdził."
+   },
+   {
+    "id": "ew-s1",
+    "kind": "show",
+    "text": "Kapelusz Konrada. Owszem, był mokry, przecież wrócił z dworu. A płaszcz zawiózł rano do pralni sam, przed wpół do ósmej. Nigdy tego nie robi, zawsze ja to robię.",
+    "spoken": "Kapelusz Konrada. Owszem, był mokry, przecież wrócił z dworu. A płaszcz zawiózł rano do pralni sam, przed wpół do ósmej. Nigdy tego nie robi, zawsze ja to robię."
+   },
+   {
+    "id": "ew-s2",
+    "kind": "show",
+    "text": "Nasz ślub. Konrad trzyma to zdjęcie w galerii. Mówi, że przynosi mu szczęście.",
+    "spoken": "Nasz ślub. Konrad trzyma to zdjęcie w galerii. Mówi, że przynosi mu szczęście."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "Mój mąż jest szanowanym człowiekiem.",
+    "spoken": "Mój mąż jest szanowanym człowiekiem."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Nie rozumiem, czemu pytacie o to mnie.",
+    "spoken": "Nie rozumiem, czemu pytacie o to mnie."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Byłam na gali. Jak wszyscy.",
+    "spoken": "Byłam na gali. Jak wszyscy."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Nie znam się na tym. To sprawy męża.",
+    "spoken": "Nie znam się na tym. To sprawy męża."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Nie wiem, co mam powiedzieć.",
+    "spoken": "Nie wiem, co mam powiedzieć."
+   }
+  ]
+ },
+ "008-nat": {
+  "name": "Natalia Wierzbińska",
+  "lines": [
+   {
+    "id": "n-q1",
+    "kind": "q",
+    "text": "W czwartek przed szóstą. Wyszłam o 18:02 frontem i zamknęłam galerię kartą. Pani Olga została w pracowni, mówiła, że posiedzi jeszcze kilka godzin. Alarmu nie uzbroiłam, bo w środku ktoś był.",
+    "spoken": "W czwartek przed szóstą. Wyszłam o osiemnastej zero dwa frontem i zamknęłam galerię kartą. Pani Olga została w pracowni, mówiła, że posiedzi jeszcze kilka godzin. Alarmu nie uzbroiłam, bo w środku ktoś był."
+   },
+   {
+    "id": "n-q2",
+    "kind": "q",
+    "text": "O ósmej otworzyłam galerię. W pracowni paliło się światło. Pani Olga leżała pod regałem z ramami, obok przewrócona drabina. Zadzwoniłam na 112, a potem do szefa.",
+    "spoken": "O ósmej otworzyłam galerię. W pracowni paliło się światło. Pani Olga leżała pod regałem z ramami, obok przewrócona drabina. Zadzwoniłam na sto dwanaście, a potem do szefa."
+   },
+   {
+    "id": "n-q3",
+    "kind": "q",
+    "text": "Tylko tyle, że pani Olga nie żyje i że jest policja. Płakałam, nie byłam w stanie mówić więcej. Rozmowa trwała może pół minuty.",
+    "spoken": "Tylko tyle, że pani Olga nie żyje i że jest policja. Płakałam, nie byłam w stanie mówić więcej. Rozmowa trwała może pół minuty."
+   },
+   {
+    "id": "n-q4",
+    "kind": "q",
+    "text": "Szef, ja i firma sprzątająca. Pani Olga dostała w poniedziałek kartę gościa numer jeden. Druga karta gościa leży w szufladzie. Od podwórza bez karty nikt nie wejdzie, chyba że ktoś w środku mu otworzy.",
+    "spoken": "Szef, ja i firma sprzątająca. Pani Olga dostała w poniedziałek kartę gościa numer jeden. Druga karta gościa leży w szufladzie. Od podwórza bez karty nikt nie wejdzie, chyba że ktoś w środku mu otworzy."
+   },
+   {
+    "id": "n-q5",
+    "kind": "q",
+    "text": "Tancerka. Stoi twarzą do ściany. Sama ją ustawiałam na wystawę, twarzą do okna, żeby ludzie widzieli ją z ulicy. Nikt jej nie ruszał od otwarcia wystawy.",
+    "spoken": "Tancerka. Stoi twarzą do ściany. Sama ją ustawiałam na wystawę, twarzą do okna, żeby ludzie widzieli ją z ulicy. Nikt jej nie ruszał od otwarcia wystawy."
+   },
+   {
+    "id": "n-q6",
+    "kind": "q",
+    "text": "Wszędzie ma ten sam: dzień i miesiąc ślubu, w tej kolejności. Śmiał się, że nikt tego nie zgadnie, bo poza nim nikt nie pamięta daty jego ślubu. Tylko do alarmu firma ochrony kazała mu ustawić inny.",
+    "spoken": "Wszędzie ma ten sam: dzień i miesiąc ślubu, w tej kolejności. Śmiał się, że nikt tego nie zgadnie, bo poza nim nikt nie pamięta daty jego ślubu. Tylko do alarmu firma ochrony kazała mu ustawić inny."
+   },
+   {
+    "id": "n-s1",
+    "kind": "show",
+    "text": "Ja noszę trampki, rozmiar trzydzieści osiem. Korytarz sprzątano w czwartek pod wieczór. Tych śladów na pewno wtedy nie było.",
+    "spoken": "Ja noszę trampki, rozmiar trzydzieści osiem. Korytarz sprzątano w czwartek pod wieczór. Tych śladów na pewno wtedy nie było."
+   },
+   {
+    "id": "n-s2",
+    "kind": "show",
+    "text": "Tak, to mój zeszyt. Karta GOŚĆ 2 jest na miejscu, sprawdzałam rano.",
+    "spoken": "Tak, to mój zeszyt. Karta gość dwa jest na miejscu, sprawdzałam rano."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "Nie wiem. Naprawdę nie wiem.",
+    "spoken": "Nie wiem. Naprawdę nie wiem."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Jestem tu tylko pracownikiem.",
+    "spoken": "Jestem tu tylko pracownikiem."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Proszę, ja już wszystko powiedziałam.",
+    "spoken": "Proszę, ja już wszystko powiedziałam."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Nie wiem, co to jest.",
+    "spoken": "Nie wiem, co to jest."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Tego nie widziałam.",
+    "spoken": "Tego nie widziałam."
+   }
+  ]
+ },
+ "008-kuba": {
+  "name": "Jakub Sarna",
+  "lines": [
+   {
+    "id": "ku-q1",
+    "kind": "q",
+    "text": "W czwartek wieczorem dostałem od niej dwa SMS-y, o 18:31 i o 22:05. Odpisałem „OK, dobranoc” i poszedłem spać. Rano czekałem na nią w pracowni o dziewiątej. Nie przyszła. Mam te wiadomości, proszę.",
+    "spoken": "W czwartek wieczorem dostałem od niej dwa esemesy, o osiemnastej trzydzieści jeden i o dwudziestej drugiej pięć. Odpisałem „okej, dobranoc” i poszedłem spać. Rano czekałem na nią w pracowni o dziewiątej. Nie przyszła. Mam te wiadomości, proszę."
+   },
+   {
+    "id": "ku-q2",
+    "kind": "q",
+    "text": "Biel tytanową w warstwie podmalowania. Tej bieli zaczęto używać w malarstwie dopiero kilkanaście lat po tysiąc dziewięćset ósmym. Obraz z taką datą nie może jej mieć. Olga sprawdziła to w kilku punktach.",
+    "spoken": "Biel tytanową w warstwie podmalowania. Tej bieli zaczęto używać w malarstwie dopiero kilkanaście lat po tysiąc dziewięćset ósmym. Obraz z taką datą nie może jej mieć. Olga sprawdziła to w kilku punktach."
+   },
+   {
+    "id": "ku-q3",
+    "kind": "q",
+    "text": "Panu Kaliszanowi, w piątek o dziesiątej. Ale mówiła mi, że najpierw, jeszcze w czwartek, zadzwoni do pana Malewskiego i napisze do pana Kaliszana. Nie lubiła, jak ktoś dowiadywał się o czymś z papierów.",
+    "spoken": "Panu Kaliszanowi, w piątek o dziesiątej. Ale mówiła mi, że najpierw, jeszcze w czwartek, zadzwoni do pana Malewskiego i napisze do pana Kaliszana. Nie lubiła, jak ktoś dowiadywał się o czymś z papierów."
+   },
+   {
+    "id": "ku-q4",
+    "kind": "q",
+    "text": "Notatnika. Czarnego, w kratkę. Pisała w nim ręcznie każdy pomiar. I telefonu. Bez telefonu nigdzie się nie ruszała.",
+    "spoken": "Notatnika. Czarnego, w kratkę. Pisała w nim ręcznie każdy pomiar. I telefonu. Bez telefonu nigdzie się nie ruszała."
+   },
+   {
+    "id": "ku-s1",
+    "kind": "show",
+    "text": "Chwileczkę… „Siedzę”, „Szreniawą”, „zamknę”. Olga nigdy nie pisała polskich znaków. Miała telefon z angielską klawiaturą, kupiony jeszcze w Londynie, i nie chciało jej się tego zmieniać. Proszę zobaczyć tę z 18:31: ani jednego ogonka. A ta druga… To nie ona pisała.",
+    "spoken": "Chwileczkę… „Siedzę”, „Szreniawą”, „zamknę”. Olga nigdy nie pisała polskich znaków. Miała telefon z angielską klawiaturą, kupiony jeszcze w Londynie, i nie chciało jej się tego zmieniać. Proszę zobaczyć tę z osiemnastej trzydzieści jeden: ani jednego ogonka. A ta druga… To nie ona pisała."
+   },
+   {
+    "id": "ku-s2",
+    "kind": "show",
+    "text": "To nasz spektrometr. Zapisuje w pamięci każdy pomiar z dokładną godziną. Notatnik Olgi to było tylko na brudno. Jeśli wasze laboratorium odczyta pamięć, będziecie wiedzieć, kiedy zrobiła ostatni pomiar.",
+    "spoken": "To nasz spektrometr. Zapisuje w pamięci każdy pomiar z dokładną godziną. Notatnik Olgi to było tylko na brudno. Jeśli wasze laboratorium odczyta pamięć, będziecie wiedzieć, kiedy zrobiła ostatni pomiar."
+   },
+   {
+    "id": "ku-s3",
+    "kind": "show",
+    "text": "To ten Szreniawa. Na kalce plan dwudziestu czterech punktów. Olga robiła dokumentację wszystkich, żeby nikt się nie przyczepił.",
+    "spoken": "To ten Szreniawa. Na kalce plan dwudziestu czterech punktów. Olga robiła dokumentację wszystkich, żeby nikt się nie przyczepił."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "Nie wiem, ja się zajmuję próbkami, nie ludźmi.",
+    "spoken": "Nie wiem, ja się zajmuję próbkami, nie ludźmi."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Olga nie wszystko mi mówiła.",
+    "spoken": "Olga nie wszystko mi mówiła."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Nie wiem. Przepraszam.",
+    "spoken": "Nie wiem. Przepraszam."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Nie wiem, co to ma wspólnego z badaniami.",
+    "spoken": "Nie wiem, co to ma wspólnego z badaniami."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Nie widziałem tego wcześniej.",
+    "spoken": "Nie widziałem tego wcześniej."
+   }
+  ]
+ },
+ "008-kal": {
+  "name": "Ryszard Kaliszan",
+  "lines": [
+   {
+    "id": "kal-q1",
+    "kind": "q",
+    "text": "Pan Malewski pokazał mi Szreniawę w grudniu. Pełna dokumentacja: rachunek z Salonu z tysiąc dziewięćset dziewiątego roku, list malarza, ekspertyza tych papierów. Podpisaliśmy umowę osiemnastego grudnia. Ale obrazu za półtora miliona nie kupuję bez własnego rzeczoznawcy.",
+    "spoken": "Pan Malewski pokazał mi Szreniawę w grudniu. Pełna dokumentacja: rachunek z Salonu z tysiąc dziewięćset dziewiątego roku, list malarza, ekspertyza tych papierów. Podpisaliśmy umowę osiemnastego grudnia. Ale obrazu za półtora miliona nie kupuję bez własnego rzeczoznawcy."
+   },
+   {
+    "id": "kal-q2",
+    "kind": "q",
+    "text": "Bo jest… była najlepsza w Polsce od technologii malarstwa. I nikt jej nigdy nie kupił. Zastrzegłem w umowie, że resztę zapłacę dopiero po jej pozytywnej opinii.",
+    "spoken": "Bo jest… była najlepsza w Polsce od technologii malarstwa. I nikt jej nigdy nie kupił. Zastrzegłem w umowie, że resztę zapłacę dopiero po jej pozytywnej opinii."
+   },
+   {
+    "id": "kal-q3",
+    "kind": "q",
+    "text": "Nie. Byłem pewien, że opinia będzie pozytywna. O problemie z obrazem dowiedziałem się od was.",
+    "spoken": "Nie. Byłem pewien, że opinia będzie pozytywna. O problemie z obrazem dowiedziałem się od was."
+   },
+   {
+    "id": "kal-q4",
+    "kind": "q",
+    "text": "W operze. „Halka”, od siódmej do za kwadrans dziesiąta. Potem taksówką do domu. Bilet mam w portfelu, proszę.",
+    "spoken": "W operze. „Halka”, od siódmej do za kwadrans dziesiąta. Potem taksówką do domu. Bilet mam w portfelu, proszę."
+   },
+   {
+    "id": "kal-l1",
+    "kind": "break",
+    "text": "Dobrze. O 18:40 dostałem od niej SMS-a. Prosiła o spotkanie w piątek o dziesiątej, bo sprawa jest poważna. Domyśliłem się, o co chodzi. Nie chciałem tego mówić, bo wyglądałoby, że mam powód… Tylko jaki? Przy negatywnej opinii odzyskałbym zadatek podwójnie. To pan Malewski by stracił, nie ja.",
+    "spoken": "Dobrze. O osiemnastej czterdzieści dostałem od niej esemesa. Prosiła o spotkanie w piątek o dziesiątej, bo sprawa jest poważna. Domyśliłem się, o co chodzi. Nie chciałem tego mówić, bo wyglądałoby, że mam powód… Tylko jaki? Przy negatywnej opinii odzyskałbym zadatek podwójnie. To pan Malewski by stracił, nie ja."
+   },
+   {
+    "id": "kal-s1",
+    "kind": "show",
+    "text": "Paragraf piąty. Jeżeli opinia jest negatywna, sprzedający oddaje mi zadatek w podwójnej wysokości: czterysta tysięcy złotych. Tak się zabezpiecza kolekcjoner, który kupuje od marszanda.",
+    "spoken": "Paragraf piąty. Jeżeli opinia jest negatywna, sprzedający oddaje mi zadatek w podwójnej wysokości: czterysta tysięcy złotych. Tak się zabezpiecza kolekcjoner, który kupuje od marszanda."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "Proszę nie robić ze mnie podejrzanego. To ja tu jestem poszkodowany.",
+    "spoken": "Proszę nie robić ze mnie podejrzanego. To ja tu jestem poszkodowany."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Moi prawnicy odpowiedzą na wszystkie pytania.",
+    "spoken": "Moi prawnicy odpowiedzą na wszystkie pytania."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Nie mam nic do dodania.",
+    "spoken": "Nie mam nic do dodania."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Pierwszy raz to widzę.",
+    "spoken": "Pierwszy raz to widzę."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Nie wiem. Proszę pytać pana Malewskiego.",
+    "spoken": "Nie wiem. Proszę pytać pana Malewskiego."
+   }
+  ]
+ },
+ "008-gru": {
+  "name": "Tadeusz Gruszka",
+  "lines": [
+   {
+    "id": "gr-q1",
+    "kind": "q",
+    "text": "Około 20:40 wstał od stolika numer trzy, wziął z oparcia płaszcz i kapelusz i wyszedł z sali. O 21:14 spotkałem go w korytarzu gospodarczym, od strony bocznego wejścia z Ogrodowej. Płaszcz miał mokry, na ramionach śnieg, buty przemoczone. Powiedział, że wyszedł zaczerpnąć powietrza.",
+    "spoken": "Około dwudziestej czterdzieści wstał od stolika numer trzy, wziął z oparcia płaszcz i kapelusz i wyszedł z sali. O dwudziestej pierwszej czternaście spotkałem go w korytarzu gospodarczym, od strony bocznego wejścia z Ogrodowej. Płaszcz miał mokry, na ramionach śnieg, buty przemoczone. Powiedział, że wyszedł zaczerpnąć powietrza."
+   },
+   {
+    "id": "gr-q2",
+    "kind": "q",
+    "text": "Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tamtędy kartony.",
+    "spoken": "Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tamtędy kartony."
+   },
+   {
+    "id": "gr-q3",
+    "kind": "q",
+    "text": "Około dziesiątej poszedł do toalety przy holu. Wrócił po dziesięciu minutach. Potem już do końca był na sali i prowadził licytację.",
+    "spoken": "Około dziesiątej poszedł do toalety przy holu. Wrócił po dziesięciu minutach. Potem już do końca był na sali i prowadził licytację."
+   },
+   {
+    "id": "gr-q4",
+    "kind": "q",
+    "text": "Ma. Wejście boczne, hol, garaż. Nagrania wydaje kierownik ochrony, ale tylko policji, na piśmie. Proszę się zwrócić do niego.",
+    "spoken": "Ma. Wejście boczne, hol, garaż. Nagrania wydaje kierownik ochrony, ale tylko policji, na piśmie. Proszę się zwrócić do niego."
+   },
+   {
+    "id": "gr-s1",
+    "kind": "show",
+    "text": "Tak, to ten kapelusz, tak mi się wydaje. Szerokie rondo, grafitowy. Pan Malewski zawsze w nim przychodzi.",
+    "spoken": "Tak, to ten kapelusz, tak mi się wydaje. Szerokie rondo, grafitowy. Pan Malewski zawsze w nim przychodzi."
+   },
+   {
+    "id": "deflect-0",
+    "kind": "deflect",
+    "text": "W hotelu dyskrecja to podstawa, ale odpowiem na wszystko, co widziałem.",
+    "spoken": "W hotelu dyskrecja to podstawa, ale odpowiem na wszystko, co widziałem."
+   },
+   {
+    "id": "deflect-1",
+    "kind": "deflect",
+    "text": "Tego nie widziałem, a zgadywać nie będę.",
+    "spoken": "Tego nie widziałem, a zgadywać nie będę."
+   },
+   {
+    "id": "deflect-2",
+    "kind": "deflect",
+    "text": "Proszę pytać konkretnie.",
+    "spoken": "Proszę pytać konkretnie."
+   },
+   {
+    "id": "show-0",
+    "kind": "showdef",
+    "text": "Tego nie rozpoznaję.",
+    "spoken": "Tego nie rozpoznaję."
+   },
+   {
+    "id": "show-1",
+    "kind": "showdef",
+    "text": "Nic mi to nie mówi.",
+    "spoken": "Nic mi to nie mówi."
+   }
+  ]
  }
 }

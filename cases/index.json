@@ -94,14 +94,14 @@
   {
    "id": "008",
    "title": "Cień w galerii",
-   "tagline": "Kradzież podczas wernisażu",
-   "genre": "Kryminał artystyczny",
-   "duration": "60–90 min",
+   "tagline": "Galeria Lessar, pracownia na zapleczu",
+   "genre": "Odwrócony kryminał",
+   "duration": "70–100 min",
    "players": "1–6",
    "difficulty": "Wymagająca",
    "cover": "assets/cases/008-cover.webp",
    "ready": false,
-   "teaser": "Galeria Vesper. Obraz znika, a alarm milczy."
+   "teaser": "Wiecie, kto zabił rzeczoznawczynię i jak to zrobił. On ma stu pięćdziesięciu świadków i wiadomość od ofiary wysłaną po jej śmierci."
   },
   {
    "id": "009",

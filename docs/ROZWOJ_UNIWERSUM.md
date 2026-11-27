@@ -1,7 +1,7 @@
 # ŚLAD — plan rozwoju uniwersum
 
 Dokument roboczy z decyzjami autora gry (właściciel repo). Służy do kontynuacji prac w dowolnej sesji/koncie Claude.
-Stan na: 14.11.2026, wersja aplikacji 2.18.2. Sprawy 001–007 gotowe, 008–010 zapieczętowane. Bieżący stan i lista zadań: `docs/PRZEKAZANIE.md`.
+Stan na: 27.11.2026, wersja aplikacji 2.19.0. Sprawy 001–007 gotowe, 008 zbudowana (czeka na media), 009–010 zapieczętowane. Bieżący stan i lista zadań: `docs/PRZEKAZANIE.md`.
 
 ## 0. Zasady nadrzędne (obowiązują zawsze)
 
@@ -184,3 +184,8 @@ Zasada: filtry i kolory są neutralne — niczego nie podpowiadają (żadnego wy
 ## 20. Odblokowania jako przełom (16.11.2026, 2.18.5)
 - Każdy punkt z `requires.all` (nakaz, zgoda prokuratora, „wiecie, czego szukać”) po odblokowaniu wyskakuje jako przełom „Przełom w śledztwie”, a nie cicha zmiana na liście. Gracz grający 003 nie zauważył, że nakaz na szafę już przyszedł.
 - W każdej nowej sprawie: dla każdego takiego punktu dopisać `unlockTitle` i `unlockText` w `tools/unlock_texts.py` (bez spoilera zawartości — mówimy, CO wolno przeszukać, nie co tam jest). Jeden nakaz na kilka punktów = ten sam `unlockText` → jeden komunikat.
+
+## 21. Sprawa 008 i silnik 2.19 (27.11.2026)
+- Zatwierdzone przez autora („Zgoda na wszystko, co polecasz”): prolog z odwróconym kryminałem (kto i jak, bez błędów sprawcy), akt oskarżenia z rubrykami, wnioski do prokuratora z uzasadnieniem dowodami, telefon podejrzanego (kod albo biegły), „jeszcze jedno pytanie”. Bez mechaniki „zbyt wczesny wniosek ostrzega podejrzanego”.
+- Silnik: `warrants: [{id, kind, title, desc, groups: [{label, any, refuse}], okText, gives, decoy?, decoyText?}]` — wniosek przechodzi, gdy każda grupa ma dowód wśród 1–3 dołączonych; token `w:<id>` do bramek; odmowa podaje `refuse` pierwszej niespełnionej grupy. `evidence.phone = {owner, pin, expert, pinFrom, lockText, clock, apps: [{id, name, icon, items}]}` — token `ph:<id>`; pozycje telefonu to zwykłe dowody, dołączenie = ruch. Raport `type: 'charge'` (`strong`, `weak`, `count`, `desc`): mocny 0,5, słaby 0,25, bez związku −0,25; zaliczenie ≥0,5; gdy są rubryki, zakończenie poprawne = wszystkie zaliczone, inaczej `endings.wrong.charge`. `intro.prologue`, dowód `noProof` (nie do okazania, wniosków ani raportu), pytania `columbo`.
+- Uprawnienia na zawsze: `warrant` (walidator wymaga wniosków w każdej sprawie od 008 albo `offline.warrant`) i `phone`.

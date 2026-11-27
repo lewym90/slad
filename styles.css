@@ -914,3 +914,33 @@ body{font-variant-numeric:lining-nums}
 .look-msg.static{position:static;transform:none;margin:10px 0;max-width:none}
 .unlock.nov{border-color:rgba(160,200,235,.6);background:rgba(120,170,220,.06)}
 :root[data-tv="on"] .tmap .mnl{font-size:34px}
+/* --- 2.19: prolog, wnioski do prokuratora, zabezpieczony telefon, „jeszcze jedno pytanie” --- */
+.prologue{margin-bottom:18px;background-color:#d9cba8}
+.prologue h2{font-family:var(--f-display);font-size:clamp(1.6rem,5.5vw,2.3rem);color:#1e1710;margin:.2em 0 .4em;padding-right:90px}
+.prologue p{margin:.75em 0}.prologue .pro-last{font-weight:700;border-top:1px dashed rgba(60,40,20,.35);padding-top:.9em}
+.q .q-more{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);margin-bottom:4px}
+.q.columbo{border-color:rgba(210,58,50,.45)}
+.warrant .w-got{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cf-main.wpick[aria-pressed="true"]{border-color:var(--red2);background:rgba(163,32,31,.18)}
+.phone-wrap{display:flex;justify-content:center}
+.phone-frame{width:min(100%,360px);border:10px solid #0b0b0d;border-radius:34px;background:#101014;box-shadow:0 0 0 1px #2c2c33,0 24px 60px -20px rgba(0,0,0,.9);overflow:hidden}
+.ph-status{display:flex;justify-content:space-between;gap:8px;padding:8px 16px 6px;font-family:var(--f-ui);font-size:.72rem;color:#cfcfd6;background:#0b0b0d}
+.ph-status span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8d8d96}
+.ph-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #26262d;background:#16161b;color:#eee}
+.ph-bar button{width:38px;height:38px;border:0;background:none;color:#8fb3ff;display:grid;place-items:center}.ph-bar button svg{width:22px;height:22px}
+.ph-screen{min-height:420px;max-height:62vh;overflow:auto;background:linear-gradient(180deg,#16161b,#0e0e12);color:#ececf1;font-family:var(--f-ui)}
+.ph-lock{display:flex;flex-direction:column;align-items:center;padding:34px 18px 22px}
+.ph-lock-t{font-size:1rem;color:#ddd;margin-bottom:16px}
+.ph-dots{display:flex;gap:16px;margin-bottom:8px}.ph-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #ddd}.ph-dots i.on{background:#ddd}
+.ph-err{min-height:1.4em;color:#ff8b80;font-size:.85rem;margin-bottom:10px}
+.ph-keys{display:grid;grid-template-columns:repeat(3,72px);gap:14px 22px}
+.ph-keys button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;font-family:var(--f-ui)}
+.ph-keys button:active{background:rgba(255,255,255,.3)}
+.ph-apps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px}
+.ph-app{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:16px;border:1px solid #2a2a31;background:#1b1b21;color:#eee;text-align:left;min-height:100px}
+.ph-app .ph-ic{font-size:1.5rem}.ph-app b{font-size:.95rem}.ph-app small{color:#8d8d96;font-size:.72rem}
+.ph-list{display:flex;flex-direction:column}
+.ph-row{display:flex;flex-direction:column;gap:3px;text-align:left;padding:13px 16px;border:0;border-bottom:1px solid #24242a;background:none;color:#eee}
+.ph-row b{font-size:.92rem}.ph-row small{color:#9a9aa3;font-size:.78rem}.ph-row .chip{align-self:flex-start;margin-top:4px}
+.ph-item{padding:10px}.ph-item .paper{font-size:.88rem}
+:root[data-tv="on"] .phone-frame{width:min(100%,30rem)}:root[data-tv="on"] .ph-keys{grid-template-columns:repeat(3,5.5rem)}:root[data-tv="on"] .ph-keys button{width:5.5rem;height:5.5rem}

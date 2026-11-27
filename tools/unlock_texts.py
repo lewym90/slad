@@ -11,6 +11,12 @@ T = {
  '007': {'sp-laptop': ('Wiecie, czego szukać', 'Wiecie już, czego szukać na laptopie wyprawy w jadalni. Możecie go przejrzeć.'),
          'sp-room': ('Zgoda na przeszukanie pokoju', 'Prokurator zgodził się na przeszukanie pokoju nr 6.'),
          'sp-phone': ('Zgoda na przeszukanie telefonu', 'Prokurator zgodził się na przeszukanie telefonu Weroniki.')},
+ '008': {'sp-shoes': ('Postanowienie o przeszukaniu', 'Prokurator zgodziła się na przeszukanie domu Malewskich przy Wołyńskiej. Możecie zabezpieczyć obuwie, odzież i telefon.'),
+         'sp-hat': ('Postanowienie o przeszukaniu', 'Prokurator zgodziła się na przeszukanie domu Malewskich przy Wołyńskiej. Możecie zabezpieczyć obuwie, odzież i telefon.'),
+         'sp-phone': ('Postanowienie o przeszukaniu', 'Prokurator zgodziła się na przeszukanie domu Malewskich przy Wołyńskiej. Możecie zabezpieczyć obuwie, odzież i telefon.'),
+         'sp-lab-xrf': ('Wiecie, czego szukać', 'Wiecie już, że spektrometr zapisuje pomiary z godziną. Laboratorium może odczytać jego pamięć.'),
+         'sp-lab-shoe': ('Jest z czym porównać', 'Macie ślady z korytarza galerii i obuwie z domu Malewskich. Laboratorium może je porównać.'),
+         'sp-lab-shadow': ('Jest z czym porównać', 'Macie kadr z kamery w sali i kapelusz z domu Malewskich. Laboratorium może przeanalizować cień.')},
 }
 def apply(case):
     m = T.get(case['id'], {})

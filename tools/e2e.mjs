@@ -22,7 +22,7 @@ const FROM = process.env.FROM_STATE;
 if (FROM) { await p.goto(URL, { waitUntil: 'networkidle' }); await p.evaluate(s => localStorage.setItem('slad.v2', s), fs.readFileSync(FROM, 'utf8')); await p.goto(URL + `#/gra/${CID}/akta`, { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' }); }
 else { await p.goto(URL, { waitUntil: 'networkidle' }); await shot('home'); await shot('home-full', true); }
 const C = await p.evaluate(cid => fetch(`cases/${cid}.json`).then(r => r.json()), CID); C0clock = !!C.clock;
-const hasT = (g, t) => t.startsWith('lie:') ? g.broken.includes(t.slice(4)) : t.startsWith('st:') ? g.claims.includes(t.slice(3)) : t.startsWith('show:') ? (g.showsDone || []).includes(t.slice(5)) : (g.found.includes(t) || g.shared.includes(t) || !!(g.puzzles[t] && g.puzzles[t].solved) || g.spots.includes(t) || g.asked.includes(t));
+const hasT = (g, t) => t.startsWith('w:') ? !!((g.warrants || {})[t.slice(2)] || {}).ok : t.startsWith('ph:') ? !!((g.phones || {})[t.slice(3)] || {}).open : t.startsWith('lie:') ? g.broken.includes(t.slice(4)) : t.startsWith('st:') ? g.claims.includes(t.slice(3)) : t.startsWith('show:') ? (g.showsDone || []).includes(t.slice(5)) : (g.found.includes(t) || g.shared.includes(t) || !!(g.puzzles[t] && g.puzzles[t].solved) || g.spots.includes(t) || g.asked.includes(t));
 const state = async () => { await p.evaluate(c => { window.__cid = c; }, CID); return p.evaluate(() => JSON.parse(localStorage.getItem('slad.v2')).games[window.__cid]); };
 if (!FROM) {
 await A('open-case', `[data-id="${CID}"]`); await shot('intro'); await shot('intro-full', true);
@@ -125,6 +125,29 @@ for (let round = 0; round < 5; round++) {
   }
   for (let rep = 0; rep < 2; rep++) { const g = await state();
   for (const pz of C.puzzles) { if ((await state()).puzzles[pz.id]?.solved) continue; if (pz.requires.every(r => hasT(g, r))) await solvePuzzle(pz); } }
+  if (C.warrants) for (const w of C.warrants) { const g = await state(); const W = g.warrants || {}; if ((W[w.id] || {}).ok) continue;
+    const known = id => g.found.includes(id) || g.shared.includes(id);
+    if (w.decoy) { if (W[w.id]) continue; const any = C.evidence.find(e => !e.noProof && known(e.id)); if (!any) continue;
+      await A('tab', '[data-tab="analiza"]'); await A('ana', '[data-t="prokurator"]'); if (!globalThis.wShot) { globalThis.wShot = true; await shot('warrants'); }
+      await A('warrant', `[data-id="${w.id}"]`); await A('wpick', `[data-id="${any.id}"]`); await A('warrant-go', `[data-id="${w.id}"]`); await p.waitForTimeout(250);
+      const r = ((await state()).warrants || {})[w.id]; console.log('warrant decoy refused', !!r && !r.ok); if (!r || r.ok) errs.push('decoy warrant accepted'); await closeAll(); continue; }
+    const picks = w.groups.map(gr => gr.any.find(x => known(x))); if (picks.some(x => !x)) continue;
+    await A('tab', '[data-tab="analiza"]'); await A('ana', '[data-t="prokurator"]'); await A('warrant', `[data-id="${w.id}"]`);
+    if (!globalThis.wRefused && w.groups.length > 1) { globalThis.wRefused = true; await A('wpick', `[data-id="${picks[0]}"]`); await A('warrant-go', `[data-id="${w.id}"]`); await p.waitForTimeout(250); await shot('warrant-refused');
+      const r = ((await state()).warrants || {})[w.id]; console.log('warrant partial refused', !!r && !r.ok, JSON.stringify(r && r.reason)); if (!r || r.ok) errs.push('partial warrant accepted ' + w.id);
+      for (const x of picks.slice(1)) await A('wpick', `[data-id="${x}"]`); }
+    else for (const x of picks) await A('wpick', `[data-id="${x}"]`);
+    await A('warrant-go', `[data-id="${w.id}"]`); await p.waitForTimeout(300); const r = ((await state()).warrants || {})[w.id]; console.log('warrant', w.id, r && r.ok); if (!r || !r.ok) errs.push('warrant failed ' + w.id); await closeAll(); }
+  for (const e of C.evidence.filter(e => e.phone)) { const g = await state(); if (!hasT(g, e.id)) continue; const P = e.phone; const items = P.apps.flatMap(a => a.items.map(it => [a.id, it]));
+    if (((g.phones || {})[e.id] || {}).open && items.every(([, it]) => g.found.includes(it))) continue;
+    const canPin = P.pinFrom.every(t => hasT(g, t)); const opened = ((g.phones || {})[e.id] || {}).open;
+    if (!opened && !canPin && round < 3 && process.env.PHONE !== 'expert') continue;
+    await A('tab', '[data-tab="akta"]'); await A('ev', `[data-id="${e.id}"]`); await A('phone', `[data-id="${e.id}"]`); await p.waitForTimeout(250);
+    if (!opened) { await shot('phone-locked'); for (const k of '0000') await A('ph-key', `[data-k="${k}"]`); const bad = await p.locator('.ph-err').textContent(); console.log('phone wrong pin', JSON.stringify(bad.trim()));
+      if (canPin && process.env.PHONE !== 'expert') { for (const k of P.pin) await A('ph-key', `[data-k="${k}"]`); } else { const a0 = (await state()).actions; await A('ph-expert', `[data-id="${e.id}"]`); console.log('phone expert moves', (await state()).actions - a0); }
+      await p.waitForTimeout(300); const st = ((await state()).phones || {})[e.id]; console.log('phone open', st && st.open, st && st.by); if (!st || !st.open) errs.push('phone not opened'); await shot('phone-home'); }
+    for (const [aid, it] of items) { if ((await state()).found.includes(it)) continue; await A('ph-app', `[data-id="${aid}"]`); await A('ph-item', `[data-id="${it}"]`); if (!globalThis.phShot) { globalThis.phShot = true; await shot('phone-item'); } await A('ph-attach', `[data-id="${it}"]`); await p.waitForTimeout(150); if (!(await state()).found.includes(it)) errs.push('phone attach failed ' + it); await A('ph-back'); await A('ph-back'); }
+    await closeAll(); }
   if (C.db) { if (!globalThis.baseOf) globalThis.baseOf = await p.evaluate(() => loadDB().then(d => d.baseOf));
     await A('tab', '[data-tab="bazy"]');
     if (round === 0) { await shot('bazy');
@@ -157,11 +180,12 @@ await p.locator('.bitem').nth(0).click(); await p.locator('.bitem').nth(2).click
 await A('tab', '[data-tab="analiza"]'); await A('ana', '[data-t="podejrzani"]'); await p.locator('[data-mx]').first().fill('motyw: zemsta'); await p.waitForTimeout(500); await shot('suspects');
 console.log('matrix saved', JSON.stringify((await state()).matrix).includes('zemsta'));
 await A('ana', '[data-t="zespol"]'); await shot('team');
-if (MODE === 'phones') { await A('to-report'); await shot('vote-ask'); await p.locator('#overlay-root [data-a="vote"]').click(); await p.waitForTimeout(200); await shot('vote-0'); await A('vote-go'); await p.waitForTimeout(3300); await shot('vote-2'); await A('vote-res', '[data-v="zgodni"]'); await p.waitForTimeout(500); }
+if (MODE === 'phones' && C.report.questions.some(q => q.id === 'r-who')) { await A('to-report'); await shot('vote-ask'); await p.locator('#overlay-root [data-a="vote"]').click(); await p.waitForTimeout(200); await shot('vote-0'); await A('vote-go'); await p.waitForTimeout(3300); await shot('vote-2'); await A('vote-res', '[data-v="zgodni"]'); await p.waitForTimeout(500); }
 else await A('to-report');
 await p.waitForTimeout(300); await shot('report-1');
 for (const q of C.report.questions) {
-  if (q.type === 'single') { await A('ropt', `[data-q="${q.id}"][data-k="${q.correct}"]`); if (q.proof) { for (const id of q.proof.valid.slice(0, q.proof.count)) await A('rproof', `[data-id="${id}"]`); await shot('report-proof'); } }
+  if (q.type === 'charge') { const fin0 = await state(); const ids = q.strong.filter(x => hasT(fin0, x)).slice(0, q.count); for (const id of ids) await A('rcharge', `[data-q="${q.id}"][data-id="${id}"]`); if (!globalThis.chShot) { globalThis.chShot = true; await shot('report-charge'); } }
+  else if (q.type === 'single') { await A('ropt', `[data-q="${q.id}"][data-k="${q.correct}"]`); if (q.proof) { for (const id of q.proof.valid.slice(0, q.proof.count)) await A('rproof', `[data-id="${id}"]`); await shot('report-proof'); } }
   else if (q.type === 'multi') { for (const k of q.correct) await A('rmulti', `[data-q="${q.id}"][data-k="${k}"]`); }
   else { const st = await state(); let order = st.draft.order.slice();
     for (let target = 0; target < q.correct.length; target++) { let i = order.indexOf(q.correct[target]); while (i > target) { await p.locator(`[data-a="rord"][data-i="${i}"][data-d="-1"]`).click(); order = (await state()).draft.order; i--; } }
