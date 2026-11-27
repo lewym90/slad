@@ -2762,25 +2762,29 @@
    "id": "b-sms",
    "when": "show:ku-s1",
    "title": "Polskie litery",
-   "text": "Olga Rudnicka nigdy nie pisała polskich znaków. Wiadomość z 22:05 ma je wszystkie. O tej godzinie jej telefon trzymał w ręku ktoś inny."
+   "text": "Olga Rudnicka nigdy nie pisała polskich znaków. Wiadomość z 22:05 ma je wszystkie. O tej godzinie jej telefon trzymał w ręku ktoś inny.",
+   "video": "assets/video/008-bt-sms.mp4"
   },
   {
    "id": "b-bts",
    "when": "b2",
    "title": "Nadajnik przy hotelu",
-   "text": "O 22:05 telefon Olgi Rudnickiej logował się do stacji przy ulicy Ogrodowej, kilkadziesiąt metrów od sali, w której bawili się goście gali. Galerii ten nadajnik nie obejmuje."
+   "text": "O 22:05 telefon Olgi Rudnickiej logował się do stacji przy ulicy Ogrodowej, kilkadziesiąt metrów od sali, w której bawili się goście gali. Galerii ten nadajnik nie obejmuje.",
+   "video": "assets/video/008-bt-bts.mp4"
   },
   {
    "id": "b-route",
    "when": "p-route",
    "title": "Ponad dwa kilometry",
-   "text": "Przez trzydzieści cztery minuty „rozmowy z Nowym Jorkiem” Konrad Malewski przeszedł ponad dwa kilometry — dokładnie tyle, ile wynosi droga z hotelu do galerii i z powrotem."
+   "text": "Przez trzydzieści cztery minuty „rozmowy z Nowym Jorkiem” Konrad Malewski przeszedł ponad dwa kilometry — dokładnie tyle, ile wynosi droga z hotelu do galerii i z powrotem.",
+   "video": "assets/video/008-bt-route.mp4"
   },
   {
    "id": "b-shoe",
    "when": "e27",
    "title": "Podkowa na obcasie",
-   "text": "Ślady w korytarzu galerii zostawiły buty Konrada Malewskiego, razem z błotem pośniegowym z czwartkowego wieczoru."
+   "text": "Ślady w korytarzu galerii zostawiły buty Konrada Malewskiego, razem z błotem pośniegowym z czwartkowego wieczoru.",
+   "video": "assets/video/008-bt-shoe.mp4"
   }
  ],
  "hintTrail": [
@@ -3300,5 +3304,6 @@
     ]
    }
   ]
- }
+ },
+ "introVideo": "assets/video/008-intro.mp4"
 }
