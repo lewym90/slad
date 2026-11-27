@@ -1,7 +1,7 @@
 # ŚLAD — notatki tylko dla Claude (SPOILERY)
 
 > **Autorze, nie czytaj tego pliku.** Zawiera rozwiązania spraw i ukryty wątek kampanii.
-> Claude: treści stąd nie streszczasz ani nie cytujesz autorowi. Pełne rozwiązania 001–007 są też w polu `solution` w `cases/NNN.json`.
+> Claude: treści stąd nie streszczasz ani nie cytujesz autorowi. Pełne rozwiązania 001–008 są też w polu `solution` w `cases/NNN.json`.
 
 ## 1. Ukryty wątek kampanii — pracownia VESPER (od 003, główny od 005)
 
@@ -12,7 +12,8 @@
 - **006** e17: wycena plakatów VESPER (2024) i faktura z 14.10.2026 za dwa faksymile ekspozycyjne (dyskretny nadruk „FX 26”); decyzja końcowa `vesper`: uprzejme pismo prezesa Ancela + katalog usług, drobnym drukiem „ekspertyzy autentyczności dokumentów dawnych”.
 - **007** x4: ekspertyza „Dziennika Lodu” (12.05.2025, zamawiająca Weronika Kos) — „zapisy jednorodne, bez śladów późniejszych zmian”; decyzja końcowa `vesper`: biegły z Krakowa stwierdza **palimpsest** (wywabiony tekst, napisany nowy), VESPER odpowiada pismem podpisanym przez Ancela.
 - **010 „Palimpsest”** (finał): tu wątek wychodzi na wierzch. Teaser: „Ktoś przez lata poprawiał przeszłość. Pora przeczytać to, co było napisane pod spodem.” Pomysł: wszystkie ślady VESPER z 003–007 składają się w obraz pracowni, która fałszuje i uwiarygadnia dokumenty; wracają postacie i miejsca z wcześniejszych spraw, baza danych pokazuje skutki rozwiązanych spraw. Decyzje gracza o `vesper` w zakończeniach 006/007 można odczytać z zapisu gry (kronika) i wykorzystać w finale. Szczegółów fabuły finału jeszcze nie zaprojektowano — projektuje Claude, autor zatwierdza tylko mechaniki.
-- 008 i 009 powinny dostać po jednym drobnym śladzie VESPER (jeszcze niezaprojektowane).
+- **008** e18: ekspertyza VESPER nr 2025/117 dokumentów proweniencyjnych fałszywego pejzażu (papier i atrament „zgodne z epoką”), przelew 18 450 zł w b3; decyzja końcowa `vesper`: pismo Ancela z cennikiem na 2027.
+- 009 powinna dostać jeden drobny ślad VESPER (jeszcze niezaprojektowany).
 
 ## 2. Sprawa 006 „Ostatni seans” (gotowa) — rozwiązanie
 Kinooperatora Leona Barcza zabiła **Ewa Sitek** (z d. Kalinowska, dawna kinooperatorka 1996–2001), kierowniczka kina „Zorza”: ok. 20:50 uderzyła go puszką na film. O 21:04 sama przełożyła projektor (1750 m ÷ 27,36 m/min = 64 min), wyszła schodami pożarowymi 21:10–21:11 (rejestr drzwi); tylne drzwi 20:41/21:13. Plakaty sprzedawała przez firmę męża Tomasza Sitka (Ars-Lokus) w Domu Aukcyjnym Rewers; VESPER zrobił faksymile. Świadek-pomyłka: zegar pana Lipki szedł godzinę do przodu (nastawiony z zegarka brata na czasie letnim). Kłamali: Damian (Żabka 21:03), Grzegorz (telefon na zewnątrz 21:01–21:12, kłótnia z ojcem). Zagadki: p-reel (2104), p-torn (podarty list). Przełomy: b-change, b-clock, b-student, b-letter.
