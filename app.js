@@ -1,7 +1,7 @@
 /* ŚLAD 2.0 — silnik gry. Wszystkie postacie i zdarzenia są fikcyjne. */
 'use strict';
-const VERSION = '2.19.0';
-const BUILD = '27.11.2026';
+const VERSION = '2.19.1';
+const BUILD = '29.11.2026';
 let swReg = null;
 const STORE_KEY = 'slad.v2';
 

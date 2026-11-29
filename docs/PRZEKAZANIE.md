@@ -1,4 +1,4 @@
-# ŚLAD — przekazanie projektu (stan na 27.11.2026, wersja 2.19.0)
+# ŚLAD — przekazanie projektu (stan na 29.11.2026, wersja 2.19.1)
 
 Ten dokument pozwala kontynuować pracę **dokładnie od tego miejsca** na dowolnym koncie Claude. Bez spoilerów — rozwiązania spraw i ukryty wątek są w osobnym pliku `docs/PRZEKAZANIE_DLA_CLAUDE_SPOILERY.md`, którego **autor gry nie czyta** (sam o to prosi: „staram się wiedzieć jak najmniej”).
 
@@ -37,7 +37,7 @@ Pracuj dokładnie według tych dokumentów. Zacznij od krótkiego potwierdzenia 
 ## 3. Projekt w skrócie
 
 - **Czysta aplikacja PWA** bez serwera: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `cases/*.json`, `cases/index.json` (lista spraw, `ready`), `data/baza/*.json` (ogólnopolska fikcyjna baza: tło + rekordy spraw + `uniwersum.json`), `assets/` (art, cases, people, places, evidence, video, audio, voice, print, plan).
-- Wersja w dwóch miejscach: `VERSION` w `app.js` i `sw.js` (obecnie **2.19.0**), `BUILD` w `app.js` (data). Każda zmiana plików gry → podbić wersję.
+- Wersja w dwóch miejscach: `VERSION` w `app.js` i `sw.js` (obecnie **2.19.1**), `BUILD` w `app.js` (data). Każda zmiana plików gry → podbić wersję.
 - Tryby: „Wspólny stół” (jeden ekran/TV, Centrala wydziału zamiast tajnych akt) i „Telefony” (każdy gracz ma tajne akta i terminal baz). Role graczy z mocami, poziomy trudności, tropy, przełomy (filmy), tablica śledcza, kronika wydziału, raport końcowy z punktami.
 - Mechaniki odblokowywane kampanijnie (zostają na zawsze): bazy danych PESEL/CEPiK/KRS/EKW (od 005), okazywanie dowodów (od 005), oględziny na zdjęciu (od 006). Od 008 na zawsze: wnioski do prokuratora (`warrants`, Analiza → Prokurator) i analiza zabezpieczonego telefonu (`evidence.phone`). Mechaniki per sprawa: podarty dokument, zeznania-pomyłki, materiały do druku (006), zegar w grze, mapa szlaków, dowód dźwiękowy (007), prolog i akt oskarżenia z rubrykami (`type: 'charge'`), pytania „jeszcze jedno pytanie” (`columbo`) (008).
 - Szczegóły formatu danych: `README.md` (sekcje „Nowe mechaniki”) i walidator `tools/validate.js`.
@@ -96,17 +96,20 @@ Autor generuje grafiki w **ChatGPT**, filmy i dźwięki w **Groku**, a potem pow
 | 005 „Pokój bez okien” | gotowa (debiut baz danych i okazywania dowodów) |
 | 006 „Ostatni seans” | gotowa (oględziny na zdjęciu, podarty list, świadek-pomyłka, PDF do druku), wszystkie grafiki po Upscaylu |
 | 007 „Biała cisza” | gotowa, otwarta w 2.18.2 (komplet mediów, mapa w PDF-ie do druku) |
-| 008 „Cień w galerii” | **zbudowana i przetestowana (2.19.0), zapieczętowana do czasu mediów**; prompty w `docs/PROMPTY_008.md` |
+| 008 „Cień w galerii” | gotowa, otwarta w 2.19.1 (komplet mediów, PDF do druku) |
 | 009 „Czarna skrzynka” | w archiwum jako zapieczętowana, do zbudowania |
 | 010 „Palimpsest” | finał kampanii 1, okładka jest, do zaprojektowania |
 
-Ostatnie wersje: 2.19.0 (silnik: wnioski do prokuratora, zabezpieczony telefon, akt z rubrykami, prolog, „jeszcze jedno pytanie”; sprawa 008), 2.17.9 (pełny audyt: poprawki językowe, gra w pojedynkę przy wspólnym stole, czytelniejszy podarty list, porządki), 2.18.0 (silnik: zegar, mapa szlaków, dowód dźwiękowy, nowości sprawy; sprawa 007).
+Ostatnie wersje: 2.19.1 (komplet mediów 008, sprawa otwarta), 2.19.0 (silnik: wnioski do prokuratora, zabezpieczony telefon, akt z rubrykami, prolog, „jeszcze jedno pytanie”; sprawa 008), 2.17.9 (pełny audyt: poprawki językowe, gra w pojedynkę przy wspólnym stole, czytelniejszy podarty list, porządki), 2.18.0 (silnik: zegar, mapa szlaków, dowód dźwiękowy, nowości sprawy; sprawa 007).
 
 ### Sprawa 008 — stan
 - Odwrócony kryminał (prolog widzą tylko gracze), 6 osób, 7 miejsc (dom podejrzanego za nakazem, laboratorium z odblokowaniami), 5 wniosków do prokuratora (jeden zawsze odrzucany), telefon z kodem albo biegłym (4 ruchy), zagadka liczbowa, 4 przełomy, akt oskarżenia: 4 rubryki po 15 pkt + 4 pytania.
 - Testy (z zastępczymi zdjęciami pracowni i sali): walidator zero błędów; przejścia stół/telefon, stół/tablet, stół/komputer (biegły), telefony/telefon, telefony/komputer — komplet dowodów, 9 podważonych kłamstw, wszystkie wnioski, wynik 97–99. Pisownia sprawdzona (słownik pl_PL).
 - Norma 86 ruchów (+6 przy wspólnym stole) = pełne przejście bez zbędnych ruchów.
-- Brakuje: wszystkie media (lista w `docs/PROMPTY_008.md`, kolejność i cięcie w `tools/voice/008-media-order.json`). Bez zdjęć `studio` i `hall` walidator zgłasza „brak zdjęcia” — to oczekiwane.
+- Komplet mediów (29.11.2026): grafiki ChatGPT po Upscaylu (5 poprawionych po audycie: sala, korytarz, laboratorium, portret Gruszki, kadr z cieniem; statuetka na zbliżeniu dorobiona, żeby była tą samą co w sali), filmy z Grok Imagine (film butów poprawiony), tło i głosy z Groka (głosy: narrator Orion, Malewski Atlas, Ewelina Celeste, Natalia Luna, Kuba Leo, Kaliszan Kepler, Gruszka Zenith). Okładka `assets/cases/008-cover.webp` = kadr z grafiki tytułowej.
+- Audyt głosów: każdy z 81 plików przepisany automatycznie (faster-whisper) i porównany z tekstem — wszystkie kwestie kompletne, granice cięcia poprawne. Jedna zmiana tekstu pod nagranie: Gruszka „kelnerzy wynoszą tędy kartony” (było „tamtędy”).
+- `cut_voices.py`: gdy Grok skróci pauzy, skrypt próbuje krótszych przerw (1,5 / 1 / 0,7 / 0,5 s), ale tylko gdy liczba odcinków się zgadza.
+- Testy z prawdziwymi zdjęciami: walidator zero błędów; stół/telefon 98, stół/komputer 98, stół/tablet z biegłym 97, telefony/telefon 99, telefony/komputer 98; regresja 006 (100) i 007 (99). Pozycje śladów `studio` i `hall` ustawione i sprawdzone na zdjęciach.
 
 ### Sprawa 007 — stan
 - Komplet mediów (14.11.2026): grafiki ChatGPT po Upscaylu, głosy i dźwięki z Groka, filmy z Grok Imagine (3 filmy poprawione po audycie). Nagranie łączności zmontowane (`tools/mix_call_007.py`; znaczniki `tools/voice/007-call-marks.json` pasują). Tła: zapętlone, średnio ok. −29 dB (highpass 30 Hz, bo tła z Groka mają dużo energii poniżej 60 Hz).
@@ -128,7 +131,7 @@ Ostatnie wersje: 2.19.0 (silnik: wnioski do prokuratora, zabezpieczony telefon, 
    - audyt zgodności wszystkich plików z fabułą,
    - **strona z mapą w PDF-ie do druku** (`tools/gen_print.py` — obiecane autorowi, jeszcze niezrobione), `print` dla 007 w `cases/index.json`,
    - precache w `sw.js`, wersja 2.18.x, odpieczętowanie, testy, push.
-2. **Media 008** (sprawa zbudowana 27.11.2026): grafiki 1–11, filmy 1–5, dźwięki z `docs/PROMPTY_008.md`; obróbka wg §5: portrety (mal, ewe, nat, kuba, kal, gru), dowody (`EVIMG` w `build_008.py`: e12 dancer, e15 print, e24 shoes, e25 hat, e19 wedding, e11 painting), kadr `x6` → `assets/evidence/008-shadow.webp`, miejsca `assets/places/008-{studio,hall,back,office,hotel,home,lab}.webp`, `assets/art/008-keyart.webp`; **pozycje śladów** oględzin `studio` i `hall` w `b008_rest.py` (teraz tymczasowe); filmy `008-intro`, `008-bt-{sms,bts,route,shoe}`; tło `case-008.mp3`; głosy `cut_voices.py 008 …`; audyt mediów; precache w `sw.js`, PDF druku, `ready: true`, wersja 2.19.x, testy, push.
+2. ~~Media 008~~ — zrobione (2.19.1). Dawny opis (sprawa zbudowana 27.11.2026): grafiki 1–11, filmy 1–5, dźwięki z `docs/PROMPTY_008.md`; obróbka wg §5: portrety (mal, ewe, nat, kuba, kal, gru), dowody (`EVIMG` w `build_008.py`: e12 dancer, e15 print, e24 shoes, e25 hat, e19 wedding, e11 painting), kadr `x6` → `assets/evidence/008-shadow.webp`, miejsca `assets/places/008-{studio,hall,back,office,hotel,home,lab}.webp`, `assets/art/008-keyart.webp`; **pozycje śladów** oględzin `studio` i `hall` w `b008_rest.py` (teraz tymczasowe); filmy `008-intro`, `008-bt-{sms,bts,route,shoe}`; tło `case-008.mp3`; głosy `cut_voices.py 008 …`; audyt mediów; precache w `sw.js`, PDF druku, `ready: true`, wersja 2.19.x, testy, push.
    Dawny opis: sprawca znany od początku (#29), nakazy prokuratora (#3), telefon podejrzanego (#6). Omówione z autorem 27.11.2026: „Zgoda na wszystko, co polecasz”.
 3. **Sprawa 009 „Czarna skrzynka”** (ok. 2,5–3 h): 48 godzin zatrzymania (#21), presja i adwokat (#16), finał w sądzie (#27). Najpierw omówienie.
 4. **Sprawa 010 „Palimpsest”** — finał kampanii 1 (4–5 h, akty, zapis postępu): wszystkie uprawnienia naraz, powroty postaci i miejsc, baza pokazuje skutki rozwiązanych spraw. Kandydaci na nowości (**do omówienia przed budową**): role w zespole i wspólne wnioski, decyzje nieodwracalne, powiadomienia dla ról, akty z raportami cząstkowymi i jednym końcowym.
@@ -147,4 +150,5 @@ Zasady planowania kolejnych spraw: patrz `docs/ROZWOJ_UNIWERSUM.md` §0, §1 (li
 - 14.11 wieczór: automatyzacja mediów działa (Chrome + Claude in Chrome, Upscayl przez sterowanie komputerem), 007 skończona i otwarta (2.18.2). Następne: omówienie mechanik 008.
 - 15.11 (2.18.3): PDF-y do druku na telefonie/tablecie otwierają systemowe menu udostępniania (Drukuj / Zapisz w Plikach) zamiast wczytywać PDF w aplikacji bez drogi powrotu (na iPhonie w trybie aplikacji nie dało się wyjść); na komputerze zwykłe pobranie. Tabela „Podejrzani” w PDF-ach wypełnia całą stronę, wiersze równo. 2.18.4: PDF-y w service workerze „sieć najpierw” (wcześniej cache podawał starą wersję) + `?v=wersja` w adresie.
 - 27.11 (2.19.0): omówienie mechanik 008 — autor zgodził się na wszystkie rekomendacje: prolog pokazuje kto i jak (bez błędów sprawcy), akt oskarżenia z rubrykami (motyw, możliwość, sposób, obalenie alibi; mocne i słabe dowody; rubryka bez dowodu = odesłanie aktu), wnioski do prokuratora z 1–3 dowodami (odmowa kosztuje ruch, bez „ostrzegania podejrzanego”), telefon: kod do wydedukowania albo biegły, „jeszcze jedno pytanie”. Sprawa zbudowana, przetestowana, prompty gotowe. Autor prosi o bardzo dokładne testy i brak spoilerów.
+- 29.11 (2.19.1): autor przysłał grafiki i filmy, resztę zrobiłem sam w nocy (Upscayl, dźwięki i głosy z Groka, cięcie, audyt, testy) — 008 otwarta.
 - 16.11 (2.18.5): odblokowanie punktu przeszukania przez `requires.all` (nakaz/zgoda prokuratora po podważeniu zeznań itp.) pokazuje pełnoekranowy przełom „Przełom w śledztwie” z przyciskiem „Przejdź do miejsca” (wcześniej punkt odblokowywał się po cichu i gracz tego nie zauważał). Teksty: pola `unlockTitle`/`unlockText` w punkcie, trzymane w `tools/unlock_texts.py` i dokładane przez buildy; bez nich jest tekst domyślny. Punkty z tym samym `unlockText` (jeden nakaz na kilka punktów) dają jeden komunikat. Stan w `g.unl`; stare zapisy inicjalizowane po cichu.

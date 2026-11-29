@@ -1,5 +1,5 @@
 /* ŚLAD — Service Worker: offline po pierwszym uruchomieniu. */
-const VERSION = '2.19.0';
+const VERSION = '2.19.1';
 const CACHE = 'slad-' + VERSION;
 const CORE = [
   './',
@@ -73,6 +73,30 @@ const CORE = [
   './assets/places/007-room6.webp',
   './assets/places/007-shelter.webp',
   './assets/places/007-terrace.webp',
+  './cases/008.json',
+  './assets/audio/case-008.mp3',
+  './assets/voice/008-brief.mp3',
+  './assets/art/008-keyart.webp',
+  './assets/evidence/008-dancer.webp',
+  './assets/evidence/008-hat.webp',
+  './assets/evidence/008-painting.webp',
+  './assets/evidence/008-print.webp',
+  './assets/evidence/008-shadow.webp',
+  './assets/evidence/008-shoes.webp',
+  './assets/evidence/008-wedding.webp',
+  './assets/people/008-ewe.webp',
+  './assets/people/008-gru.webp',
+  './assets/people/008-kal.webp',
+  './assets/people/008-kuba.webp',
+  './assets/people/008-mal.webp',
+  './assets/people/008-nat.webp',
+  './assets/places/008-back.webp',
+  './assets/places/008-hall.webp',
+  './assets/places/008-home.webp',
+  './assets/places/008-hotel.webp',
+  './assets/places/008-lab.webp',
+  './assets/places/008-office.webp',
+  './assets/places/008-studio.webp',
   './assets/audio/case-002.mp3',
   './assets/audio/case-003.mp3',
   './assets/voice/001-brief.mp3',

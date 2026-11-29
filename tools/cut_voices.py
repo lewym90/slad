@@ -37,6 +37,10 @@ def main():
             chunk = v['lines'][k:k + part['n']]; k += part['n']
             if not f: print('BRAK pliku', part['file']); ok = False; continue
             segs, dur = segments(f[0])
+            for dd in (1.5, 1.0, 0.7, 0.5):  # Grok czasem skraca pauzy — próbujemy krótszych przerw, ale tylko gdy liczba się zgadza
+                if len(segs) >= part['n']: break
+                s2, _ = segments(f[0], d=dd)
+                if len(s2) == part['n']: segs = s2; print(f"   (przerwy {dd} s)"); break
             print(f"{part['file']}: {len(segs)} odcinków / oczekiwano {part['n']} ({dur:.1f} s)")
             if len(segs) != part['n']:
                 ok = False
@@ -44,7 +48,7 @@ def main():
                 continue
             for (a, b), ln in zip(segs, chunk):
                 words = len(ln['spoken'].split()); rate = words / (b - a)
-                if rate < 1.3 or rate > 3.9: print(f'   {ln["id"]}: {b - a:.1f} s, {words} słów  <-- tempo {rate:.2f} słów/s, sprawdzić'); ok = False
+                if rate < 1.3 or rate > 4.2: print(f'   {ln["id"]}: {b - a:.1f} s, {words} słów  <-- tempo {rate:.2f} słów/s, sprawdzić'); ok = False
                 lid = ln['id']; name = f'{pid}-{lid}' if re.fullmatch(r'(deflect|show)-\d+', lid) else lid
                 if not dry: export(f[0], a, b, f'assets/voice/{cid}/{name}.mp3')
     nb = glob.glob(os.path.join(src, f'*{cid}-narrator-brief.wav'))

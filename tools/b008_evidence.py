@@ -63,8 +63,8 @@ evidence = [
 
  # ---------- PRACOWNIA ----------
  ev('e06', 'Oględziny', 'Drabina i regał z ramami', 'Przy ciele, pod ścianą pracowni.', [
-   'Aluminiowa drabina z czterema stopniami leży przewrócona na bok obok ciała. Górny stopień jest na wysokości 92 cm.',
-   'Na górnym stopniu i na platformie równa warstwa białego pyłu z cięcia passe-partout. Nie ma w niej żadnego odcisku podeszwy ani palców. Na najwyższej półce regału, na wysokości około 2,2 m, ramy leżą w nienaruszonym kurzu. Nikt ich niedawno nie ruszał.']),
+   'Aluminiowa drabina przystawna leży na podłodze obok obrysu ciała, wzdłuż regału z ramami. Zwykle stoi oparta o regał.',
+   'Na szczeblach równa warstwa białego pyłu z cięcia passe-partout. Nie ma w niej żadnego odcisku podeszwy ani palców, także na górnych szczeblach. Na najwyższej półce regału, na wysokości około 2,2 m, ramy leżą w nienaruszonym kurzu. Nikt ich niedawno nie ruszał.']),
  ev('e07', 'Przedmiot', 'Spektrometr na statywie', 'Ręczny spektrometr XRF przed sztalugą.', [
    'Ręczny spektrometr fluorescencji rentgenowskiej na statywie, wycelowany w dolną część obrazu. Ekran wygaszony. Po wybudzeniu urządzenie prosi o hasło serwisowe.',
    {'note': 'Na miejscu nie da się przejrzeć pamięci urządzenia. Laboratorium kryminalistyczne może ją odczytać, jeśli wie, czego szukać.'}]),

@@ -128,7 +128,7 @@ Delivery: line 1 — answer to a question; line 2 — answer to a question; line
 
 Na gali Fundacji „Sztuka Pomaga” w hotelu Atrium Warta, od wpół do ósmej do jedenastej. O wpół do dziesiątej przemawiałem jako mecenas wieczoru, potem prowadziłem licytację. Stu pięćdziesięciu świadków. Z hotelu nie wychodziłem.
 
-To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te stopnie są śliskie jak lód.
+To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te szczeble są śliskie jak lód.
 
 Nie mam pojęcia. Opinię miała przekazać panu Kaliszanowi w piątek, ja dowiedziałbym się od niego. Obraz ma pełną dokumentację, nie widziałem powodu do niepokoju.
 
@@ -423,7 +423,7 @@ Delivery: line 1 — answer to a question; line 2 — answer to a question; line
 
 Około dwudziestej czterdzieści wstał od stolika numer trzy, wziął z oparcia płaszcz i kapelusz i wyszedł z sali. O dwudziestej pierwszej czternaście spotkałem go w korytarzu gospodarczym, od strony bocznego wejścia z Ogrodowej. Płaszcz miał mokry, na ramionach śnieg, buty przemoczone. Powiedział, że wyszedł zaczerpnąć powietrza.
 
-Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tamtędy kartony.
+Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tędy kartony.
 
 Około dziesiątej poszedł do toalety przy holu. Wrócił po dziesięciu minutach. Potem już do końca był na sali i prowadził licytację.
 

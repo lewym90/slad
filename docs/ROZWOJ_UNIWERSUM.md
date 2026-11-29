@@ -1,7 +1,7 @@
 # ŚLAD — plan rozwoju uniwersum
 
 Dokument roboczy z decyzjami autora gry (właściciel repo). Służy do kontynuacji prac w dowolnej sesji/koncie Claude.
-Stan na: 27.11.2026, wersja aplikacji 2.19.0. Sprawy 001–007 gotowe, 008 zbudowana (czeka na media), 009–010 zapieczętowane. Bieżący stan i lista zadań: `docs/PRZEKAZANIE.md`.
+Stan na: 29.11.2026, wersja aplikacji 2.19.1. Sprawy 001–008 gotowe, 009–010 zapieczętowane. Bieżący stan i lista zadań: `docs/PRZEKAZANIE.md`.
 
 ## 0. Zasady nadrzędne (obowiązują zawsze)
 

@@ -103,7 +103,7 @@
     {
      "id": "m-q2",
      "q": "Co pan wie o śmierci pani Rudnickiej?",
-     "a": "To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te stopnie są śliskie jak lód.",
+     "a": "To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te szczeble są śliskie jak lód.",
      "claims": [
       "m-c1"
      ]
@@ -283,7 +283,8 @@
      "ev": "e24",
      "a": "Moje buty. W czwartek byłem w nich na gali, owszem. Pół Poznania chodzi w takich."
     }
-   ]
+   ],
+   "img": "assets/people/008-mal.webp"
   },
   {
    "id": "ewe",
@@ -376,7 +377,8 @@
      "ev": "e19",
      "a": "Nasz ślub. Konrad trzyma to zdjęcie w galerii. Mówi, że przynosi mu szczęście."
     }
-   ]
+   ],
+   "img": "assets/people/008-ewe.webp"
   },
   {
    "id": "nat",
@@ -491,7 +493,8 @@
      "ev": "e20",
      "a": "Tak, to mój zeszyt. Karta GOŚĆ 2 jest na miejscu, sprawdzałam rano."
     }
-   ]
+   ],
+   "img": "assets/people/008-nat.webp"
   },
   {
    "id": "kuba",
@@ -597,7 +600,8 @@
      "ev": "e11",
      "a": "To ten Szreniawa. Na kalce plan dwudziestu czterech punktów. Olga robiła dokumentację wszystkich, żeby nikt się nie przyczepił."
     }
-   ]
+   ],
+   "img": "assets/people/008-kuba.webp"
   },
   {
    "id": "kal",
@@ -683,7 +687,8 @@
       "kal-c3"
      ]
     }
-   ]
+   ],
+   "img": "assets/people/008-kal.webp"
   },
   {
    "id": "gru",
@@ -715,7 +720,7 @@
     {
      "id": "gr-q2",
      "q": "Dokąd prowadzi boczne wejście?",
-     "a": "Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tamtędy kartony.",
+     "a": "Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tędy kartony.",
      "claims": [
       "gr-c2"
      ]
@@ -757,7 +762,8 @@
      "ev": "e25",
      "a": "Tak, to ten kapelusz, tak mi się wydaje. Szerokie rondo, grafitowy. Pan Malewski zawsze w nim przychodzi."
     }
-   ]
+   ],
+   "img": "assets/people/008-gru.webp"
   }
  ],
  "locations": [
@@ -770,7 +776,7 @@
     {
      "id": "sp-ladder",
      "name": "Drabina i regał",
-     "text": "Przewrócona drabina obok obrysu, nad nią regał z ramami.",
+     "text": "Drabina na podłodze obok obrysu, nad nią regał z ramami.",
      "gives": [
       "e06"
      ]
@@ -813,31 +819,32 @@
     "spots": {
      "sp-ladder": [
       0.22,
-      0.72,
-      0.07
+      0.74,
+      0.08
      ],
      "sp-xrf": [
-      0.47,
-      0.6,
-      0.05
+      0.495,
+      0.35,
+      0.045
      ],
      "sp-easel": [
-      0.62,
-      0.38,
+      0.61,
+      0.32,
       0.07
      ],
      "sp-boots": [
-      0.83,
-      0.82,
-      0.05
+      0.735,
+      0.64,
+      0.045
      ],
      "sp-bag": [
-      0.9,
-      0.55,
+      0.89,
+      0.555,
       0.045
      ]
     }
-   }
+   },
+   "img": "assets/places/008-studio.webp"
   },
   {
    "id": "hall",
@@ -874,22 +881,23 @@
     "aspect": 1.5,
     "spots": {
      "sp-dancer": [
-      0.73,
-      0.5,
+      0.93,
+      0.46,
       0.06
      ],
      "sp-cam": [
-      0.09,
-      0.09,
-      0.04
+      0.16,
+      0.045,
+      0.035
      ],
      "sp-catalog": [
-      0.2,
-      0.74,
+      0.155,
+      0.73,
       0.06
      ]
     }
-   }
+   },
+   "img": "assets/places/008-hall.webp"
   },
   {
    "id": "back",
@@ -913,7 +921,8 @@
       "e16"
      ]
     }
-   ]
+   ],
+   "img": "assets/places/008-back.webp"
   },
   {
    "id": "office",
@@ -953,7 +962,8 @@
       "e20"
      ]
     }
-   ]
+   ],
+   "img": "assets/places/008-office.webp"
   },
   {
    "id": "hotel",
@@ -997,7 +1007,8 @@
      },
      "lockedText": "Telefon Malewskiego policzył jego kroki. Policzcie, ile przeszedł — zagadka „Kroki”."
     }
-   ]
+   ],
+   "img": "assets/places/008-hotel.webp"
   },
   {
    "id": "home",
@@ -1053,7 +1064,8 @@
      "unlockTitle": "Postanowienie o przeszukaniu",
      "unlockText": "Prokurator zgodziła się na przeszukanie domu Malewskich przy Wołyńskiej. Możecie zabezpieczyć obuwie, odzież i telefon."
     }
-   ]
+   ],
+   "img": "assets/places/008-home.webp"
   },
   {
    "id": "lab",
@@ -1112,7 +1124,8 @@
      "unlockTitle": "Jest z czym porównać",
      "unlockText": "Macie kadr z kamery w sali i kapelusz z domu Malewskich. Laboratorium może przeanalizować cień."
     }
-   ]
+   ],
+   "img": "assets/places/008-lab.webp"
   }
  ],
  "evidence": [
@@ -1285,8 +1298,8 @@
    "title": "Drabina i regał z ramami",
    "summary": "Przy ciele, pod ścianą pracowni.",
    "body": [
-    "Aluminiowa drabina z czterema stopniami leży przewrócona na bok obok ciała. Górny stopień jest na wysokości 92 cm.",
-    "Na górnym stopniu i na platformie równa warstwa białego pyłu z cięcia passe-partout. Nie ma w niej żadnego odcisku podeszwy ani palców. Na najwyższej półce regału, na wysokości około 2,2 m, ramy leżą w nienaruszonym kurzu. Nikt ich niedawno nie ruszał."
+    "Aluminiowa drabina przystawna leży na podłodze obok obrysu ciała, wzdłuż regału z ramami. Zwykle stoi oparta o regał.",
+    "Na szczeblach równa warstwa białego pyłu z cięcia passe-partout. Nie ma w niej żadnego odcisku podeszwy ani palców, także na górnych szczeblach. Na najwyższej półce regału, na wysokości około 2,2 m, ramy leżą w nienaruszonym kurzu. Nikt ich niedawno nie ruszał."
    ]
   },
   {
@@ -1358,7 +1371,8 @@
     {
      "note": "Na kalce przypiętej do sztalugi plan 24 punktów pomiarowych, oznaczonych od P01 do P24."
     }
-   ]
+   ],
+   "img": "assets/evidence/008-painting.webp"
   },
   {
    "id": "e12",
@@ -1371,7 +1385,8 @@
     {
      "note": "Technik w świetle UV i testem na krew: w zagłębieniach odlewu, w fałdach sukni i przy podstawie śladowe ilości krwi. Powierzchnię wytarto. Brak linii papilarnych. Krew zabezpieczono do badań porównawczych z krwią pokrzywdzonej."
     }
-   ]
+   ],
+   "img": "assets/evidence/008-dancer.webp"
   },
   {
    "id": "e13",
@@ -1420,7 +1435,8 @@
     {
      "note": "Według kartki na drzwiach firma sprzątająca myła korytarz w czwartek o 17:45. Ślady powstały później."
     }
-   ]
+   ],
+   "img": "assets/evidence/008-print.webp"
   },
   {
    "id": "e16",
@@ -1528,7 +1544,8 @@
      "quote": "Ewelina i Konrad · 14 sierpnia 2002",
      "by": "grawer na tabliczce ramy"
     }
-   ]
+   ],
+   "img": "assets/evidence/008-wedding.webp"
   },
   {
    "id": "e20",
@@ -1680,7 +1697,8 @@
    "summary": "Zabezpieczone w garderobie przy wejściu.",
    "body": [
     "Czarne skórzane półbuty, rozmiar 44, skórzana podeszwa, na obcasach gumowe wstawki w kształcie podkowy. Wypchane gazetą, jakby suszone. Na cholewkach białe zacieki soli, w szwach podeszwy zaschnięte błoto pośniegowe. Wstawka prawego obcasa pęknięta."
-   ]
+   ],
+   "img": "assets/evidence/008-shoes.webp"
   },
   {
    "id": "e25",
@@ -1712,7 +1730,8 @@
      "Konrad Malewski oddaje płaszcz do pralni chemicznej",
      "Paragon z pralni"
     ]
-   ]
+   ],
+   "img": "assets/evidence/008-hat.webp"
   },
   {
    "id": "e26",
@@ -2228,7 +2247,8 @@
      "Kamera K2 zapisuje cień postaci w kapeluszu przy łuku na zaplecze",
      "Kamera K2"
     ]
-   ]
+   ],
+   "img": "assets/evidence/008-shadow.webp"
   },
   {
    "id": "b1",
@@ -2763,28 +2783,32 @@
    "when": "show:ku-s1",
    "title": "Polskie litery",
    "text": "Olga Rudnicka nigdy nie pisała polskich znaków. Wiadomość z 22:05 ma je wszystkie. O tej godzinie jej telefon trzymał w ręku ktoś inny.",
-   "video": "assets/video/008-bt-sms.mp4"
+   "video": "assets/video/008-bt-sms.mp4",
+   "img": "assets/places/008-studio.webp"
   },
   {
    "id": "b-bts",
    "when": "b2",
    "title": "Nadajnik przy hotelu",
    "text": "O 22:05 telefon Olgi Rudnickiej logował się do stacji przy ulicy Ogrodowej, kilkadziesiąt metrów od sali, w której bawili się goście gali. Galerii ten nadajnik nie obejmuje.",
-   "video": "assets/video/008-bt-bts.mp4"
+   "video": "assets/video/008-bt-bts.mp4",
+   "img": "assets/places/008-hotel.webp"
   },
   {
    "id": "b-route",
    "when": "p-route",
    "title": "Ponad dwa kilometry",
    "text": "Przez trzydzieści cztery minuty „rozmowy z Nowym Jorkiem” Konrad Malewski przeszedł ponad dwa kilometry — dokładnie tyle, ile wynosi droga z hotelu do galerii i z powrotem.",
-   "video": "assets/video/008-bt-route.mp4"
+   "video": "assets/video/008-bt-route.mp4",
+   "img": "assets/places/008-back.webp"
   },
   {
    "id": "b-shoe",
    "when": "e27",
    "title": "Podkowa na obcasie",
    "text": "Ślady w korytarzu galerii zostawiły buty Konrada Malewskiego, razem z błotem pośniegowym z czwartkowego wieczoru.",
-   "video": "assets/video/008-bt-shoe.mp4"
+   "video": "assets/video/008-bt-shoe.mp4",
+   "img": "assets/evidence/008-shoes.webp"
   }
  ],
  "hintTrail": [
@@ -3176,7 +3200,7 @@
   "steps": [
    {
     "h": "Wypadek, którego nie było",
-    "p": "Na górnym stopniu drabiny nienaruszony pył, na półce z ramami nietknięty kurz. Sekcja: jedno uderzenie od tyłu i z góry ciężkim odlewem, rana nie mogła powstać przy upadku. „Tancerka” stoi tyłem do sali, przesunięta na cokole, z krwią w zagłębieniach odlewu."
+    "p": "Na szczeblach drabiny nienaruszony pył, na półce z ramami nietknięty kurz. Sekcja: jedno uderzenie od tyłu i z góry ciężkim odlewem, rana nie mogła powstać przy upadku. „Tancerka” stoi tyłem do sali, przesunięta na cokole, z krwią w zagłębieniach odlewu."
    },
    {
     "h": "Wiadomość, której nie napisała",
@@ -3305,5 +3329,11 @@
    }
   ]
  },
- "introVideo": "assets/video/008-intro.mp4"
+ "art": "assets/art/008-keyart.webp",
+ "ambience": "assets/audio/case-008.mp3",
+ "introVideo": "assets/video/008-intro.mp4",
+ "voiceDir": "assets/voice/008",
+ "voice": {
+  "brief": "assets/voice/008-brief.mp3"
+ }
 }

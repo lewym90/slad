@@ -100,8 +100,9 @@
    "players": "1–6",
    "difficulty": "Wymagająca",
    "cover": "assets/cases/008-cover.webp",
-   "ready": false,
-   "teaser": "Wiecie, kto zabił rzeczoznawczynię i jak to zrobił. On ma stu pięćdziesięciu świadków i wiadomość od ofiary wysłaną po jej śmierci."
+   "ready": true,
+   "teaser": "Wiecie, kto zabił rzeczoznawczynię i jak to zrobił. On ma stu pięćdziesięciu świadków i wiadomość od ofiary wysłaną po jej śmierci.",
+   "print": "assets/print/008.pdf"
   },
   {
    "id": "009",

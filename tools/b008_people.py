@@ -35,7 +35,7 @@ people = [
   'showDefault': ['Nie rozumiem, co to ma ze mną wspólnego.', 'Proszę mi wybaczyć, ale nic mi to nie mówi.'],
   'questions': [
    Q('m-q1', 'Gdzie pan był w czwartek wieczorem?', 'Na gali Fundacji „Sztuka Pomaga” w hotelu Atrium Warta, od wpół do ósmej do jedenastej. O wpół do dziesiątej przemawiałem jako mecenas wieczoru, potem prowadziłem licytację. Stu pięćdziesięciu świadków. Z hotelu nie wychodziłem.', ['m-l1'], gives=['t1']),
-   Q('m-q2', 'Co pan wie o śmierci pani Rudnickiej?', 'To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te stopnie są śliskie jak lód.', ['m-c1']),
+   Q('m-q2', 'Co pan wie o śmierci pani Rudnickiej?', 'To, co rano powiedziała mi Natalia. Straszne. Ile razy prosiłem Olgę, żeby nie wchodziła sama na tę drabinę po ramy! Te szczeble są śliskie jak lód.', ['m-c1']),
    Q('m-q3', 'Jakie wyniki miała pani Rudnicka?', 'Nie mam pojęcia. Opinię miała przekazać panu Kaliszanowi w piątek, ja dowiedziałbym się od niego. Obraz ma pełną dokumentację, nie widziałem powodu do niepokoju.', ['m-l6']),
    Q('m-q4', 'Dlaczego obraz badano w galerii, a nie w pracowni rzeczoznawczyni?', 'Ubezpieczyciel. Obraz wart półtora miliona nie wyjeżdża z galerii bez konwoju. Olga przychodziła do nas od poniedziałku i dostała kartę gościa.'),
    Q('m-q5', 'Pani Wierzbińska mówi, że przez telefon powiedziała panu tylko, że pani Rudnicka nie żyje. Skąd pan wiedział o drabinie?', 'Natalia musiała mi powiedzieć. Rano, przez telefon. Była roztrzęsiona, mówiła dużo.', ['m-l0'], requires=['st:m-c1', 'st:n-c2'], columbo=True),
@@ -172,7 +172,7 @@ people = [
   'showDefault': ['Tego nie rozpoznaję.', 'Nic mi to nie mówi.'],
   'questions': [
    Q('gr-q1', 'Czy pan Malewski wychodził w czasie gali?', 'Około 20:40 wstał od stolika numer trzy, wziął z oparcia płaszcz i kapelusz i wyszedł z sali. O 21:14 spotkałem go w korytarzu gospodarczym, od strony bocznego wejścia z Ogrodowej. Płaszcz miał mokry, na ramionach śnieg, buty przemoczone. Powiedział, że wyszedł zaczerpnąć powietrza.', ['gr-c1'], gives=['t11']),
-   Q('gr-q2', 'Dokąd prowadzi boczne wejście?', 'Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tamtędy kartony.', ['gr-c2']),
+   Q('gr-q2', 'Dokąd prowadzi boczne wejście?', 'Na Ogrodową. To wejście dla personelu i dostaw. Korytarzem gospodarczym idzie się prosto do sali, z pominięciem holu. W czasie bankietów go nie zamykamy, bo kelnerzy wynoszą tędy kartony.', ['gr-c2']),
    Q('gr-q3', 'Czy pan Malewski wychodził jeszcze później?', 'Około dziesiątej poszedł do toalety przy holu. Wrócił po dziesięciu minutach. Potem już do końca był na sali i prowadził licytację.', ['gr-c3']),
    Q('gr-q4', 'Czy hotel ma monitoring?', 'Ma. Wejście boczne, hol, garaż. Nagrania wydaje kierownik ochrony, ale tylko policji, na piśmie. Proszę się zwrócić do niego.'),
   ],

@@ -12,14 +12,14 @@ locations = [
  {'id': 'studio', 'name': 'Pracownia na zapleczu', 'kind': 'Galeria Lessar, ul. Wodna 12 — korytarz zaplecza',
   'desc': 'Jasne pomieszczenie bez okien: sztaluga z pejzażem pod lampą UV, spektrometr na statywie, biurko, regał z ramami pod sufit. Ciało zabrano rano. Na podłodze został obrys kredą obok przewróconej drabiny.',
   'spots': [
-   spot('sp-ladder', 'Drabina i regał', 'Przewrócona drabina obok obrysu, nad nią regał z ramami.', ['e06']),
+   spot('sp-ladder', 'Drabina i regał', 'Drabina na podłodze obok obrysu, nad nią regał z ramami.', ['e06']),
    spot('sp-xrf', 'Spektrometr', 'Urządzenie na statywie przed sztalugą.', ['e07']),
    spot('sp-easel', 'Sztaluga z obrazem', 'Pejzaż pod lampą UV, przypięta kalka.', ['e11']),
    spot('sp-boots', 'Pod biurkiem', 'Para botków, na wieszaku kurtka.', ['e09']),
    spot('sp-bag', 'Torba na krześle', 'Skórzana torba pokrzywdzonej.', ['e10']),
   ],
-  'search': {'aspect': 1.5, 'spots': {'sp-ladder': [0.22, 0.72, 0.07], 'sp-xrf': [0.47, 0.6, 0.05], 'sp-easel': [0.62, 0.38, 0.07],
-                                      'sp-boots': [0.83, 0.82, 0.05], 'sp-bag': [0.9, 0.55, 0.045]}}},
+  'search': {'aspect': 1.5, 'spots': {'sp-ladder': [0.22, 0.74, 0.08], 'sp-xrf': [0.495, 0.35, 0.045], 'sp-easel': [0.61, 0.32, 0.07],
+                                      'sp-boots': [0.735, 0.64, 0.045], 'sp-bag': [0.89, 0.555, 0.045]}}},
  {'id': 'hall', 'name': 'Sala wystawowa', 'kind': 'Galeria Lessar — parter od ulicy',
   'desc': 'Długa sala z oknem wystawowym na ulicę Wodną. Wystawa „Brąz i światło”: rzeźby na podświetlanych cokołach. W głębi łuk na korytarz zaplecza.',
   'spots': [
@@ -27,7 +27,7 @@ locations = [
    spot('sp-cam', 'Kamera pod sufitem', 'Kopułka w rogu przy wejściu.', ['e13']),
    spot('sp-catalog', 'Lada przy wejściu', 'Stos katalogów wystawy.', ['e14']),
   ],
-  'search': {'aspect': 1.5, 'spots': {'sp-dancer': [0.73, 0.5, 0.06], 'sp-cam': [0.09, 0.09, 0.04], 'sp-catalog': [0.2, 0.74, 0.06]}}},
+  'search': {'aspect': 1.5, 'spots': {'sp-dancer': [0.93, 0.46, 0.06], 'sp-cam': [0.16, 0.045, 0.035], 'sp-catalog': [0.155, 0.73, 0.06]}}},
  {'id': 'back', 'name': 'Korytarz zaplecza', 'kind': 'Galeria Lessar — od tylnych drzwi do pracowni',
   'desc': 'Wąski korytarz z szarym linoleum i lampą pod sufitem. Z jednej strony tylne drzwi na podwórze, z drugiej łuk do sali wystawowej. Po drodze drzwi do pracowni i biura.',
   'spots': [
@@ -168,7 +168,7 @@ report = {'questions': [
 solution = {
  'summary': 'Olgę Rudnicką zabił Konrad Malewski. Rzeczoznawczyni wykryła w pejzażu, który sprzedawał za 1,4 mln zł, biel tytanową — obraz nie mógł powstać w 1908 roku — i w czwartek o 18:10 powiedziała mu, że w piątek opinia trafi do kupującego. Galeria musiałaby oddać 400 tys. zł zadatku, a na rachunku był komornik. O 20:40 Malewski wyszedł z gali bocznym wejściem, doszedł pieszo do galerii, Rudnicka otworzyła mu tylne drzwi. Uderzył ją brązową statuetką, upozorował upadek z drabiny, zabrał jej telefon i notatnik i o 21:14 był z powrotem w hotelu. O 22:05 z hotelowej toalety wysłał z jej telefonu SMS do asystenta, żeby wyglądało, że żyła.',
  'steps': [
-  {'h': 'Wypadek, którego nie było', 'p': 'Na górnym stopniu drabiny nienaruszony pył, na półce z ramami nietknięty kurz. Sekcja: jedno uderzenie od tyłu i z góry ciężkim odlewem, rana nie mogła powstać przy upadku. „Tancerka” stoi tyłem do sali, przesunięta na cokole, z krwią w zagłębieniach odlewu.'},
+  {'h': 'Wypadek, którego nie było', 'p': 'Na szczeblach drabiny nienaruszony pył, na półce z ramami nietknięty kurz. Sekcja: jedno uderzenie od tyłu i z góry ciężkim odlewem, rana nie mogła powstać przy upadku. „Tancerka” stoi tyłem do sali, przesunięta na cokole, z krwią w zagłębieniach odlewu.'},
   {'h': 'Wiadomość, której nie napisała', 'p': 'Olga nigdy nie używała polskich znaków — wiadomość z 18:31 nie ma ani jednego ogonka. Ta z 22:05 ma „ę” i „ą”. Telefon wysłał ją ze stacji przy ulicy Ogrodowej, która nie obejmuje galerii, a dwie minuty później został wyłączony. Spektrometr zapisał ostatni pomiar o 20:49 i przerwał serię w połowie.'},
   {'h': 'Wpadka przy drabinie', 'p': 'Malewski powiedział o drabinie, zanim ktokolwiek mu o niej powiedział: kierowniczka sali przekazała mu tylko, że Olga nie żyje, a patrol nie udzielił mu informacji. Tę drabinę widział tylko sprawca.'},
   {'h': 'Alibi z dziurą', 'p': 'Szef sali, fotograf, monitoring bocznego wejścia i SMS-y od żony: od 20:40 do 21:14 Malewskiego nie było w hotelu. Telefonu z Nowego Jorku nie było — nie ma go ani w billingu, ani w rejestrze połączeń. Aplikacja liczyła kroki: 3 024, około 2 240 metrów, czyli dokładnie droga do galerii i z powrotem.'},

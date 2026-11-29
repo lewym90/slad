@@ -64,7 +64,7 @@ Docelowy układ (ok. 21,5 s; znaczniki w `tools/voice/007-call-marks.json`):
 - Audyt mediów: plecak z żółtą taśmą tylko jeden; na klatce z tarasu twarzy nie widać; w pokoju nr 6 blister z dwiema całymi tabletkami i nieotwarta woda; foki Kos oblodzone, pozostałe suche; szadź na drabince nietknięta; na ciele brak czapki i rękawic (w grafice ciało jest pod folią — nic nie widać).
 - Rekord PESEL Kos ma `case: '007'` (widoczny tylko w 007 i po jej rozwiązaniu).
 
-## 3a. Sprawa 008 „Cień w galerii” — rozwiązanie i konstrukcja (zbudowana 27.11.2026, zapieczętowana do czasu mediów)
+## 3a. Sprawa 008 „Cień w galerii” — rozwiązanie i konstrukcja (zbudowana 27.11.2026, otwarta 29.11.2026 w 2.19.1)
 
 **Format: odwrócony kryminał.** Gracz zna sprawcę i sposób z prologu (`intro.prologue` + dowód `e00`, `noProof`). Prolog nie zdradza błędów sprawcy. Raport = akt oskarżenia z 4 rubrykami typu `charge` (motyw, możliwość, sposób, alibi; po 15 pkt, mocne/słabe dowody) + r-sms (multi), r-slip, r-liars (multi), r-order. Zakończenie poprawne tylko, gdy każda rubryka ma ≥1 mocny albo ≥2 słabe dowody.
 
@@ -78,7 +78,7 @@ Docelowy układ (ok. 21,5 s; znaczniki w `tools/voice/007-call-marks.json`):
 
 **Wnioski do prokuratora** (`warrants`): bts (e10/e05 → b2), bill (związek: e17/b2/p1/t7/e05 + alibi: x3/e23/t3/t8/t11 → b1), bank (e17/e18 + e05/b2/p1/t7/t9 → b3), home (ślad: e15/x6 + poza hotelem: x3/e23/t3/t4/t8/t11/b1 → token `w:home`: buty e24, kapelusz+paragon e25, telefon e26), kal — wabik (zawsze odmowa). **Telefon e26:** PIN 1408 (dzień i miesiąc ślubu: n-c6 + tabliczka e19 „14 sierpnia 2002”), biegły 4 ruchy; aplikacje → p1–p5. **Laboratorium:** e08 (wymaga e07 + show:ku-s2), e27 (e15 + e24), e28 (x6 + e25). Zagadka p-route (liczba 2150–2320, wymaga p3 + e22) → e29.
 
-**Media (do zrobienia):** portrety mal, ewe, nat, kuba, kal, gru; plansza dowodów: e12 Tancerka (tyłem, dwa ślady podstawy, UV), e15 ślad buta z pękniętą podkową, e24 buty, e25 kapelusz + paragon, e19 zdjęcie ślubne (tabliczka nieczytelna — datę podaje tekst), e11 obraz; kadr cienia x6; miejsca studio i hall z oględzinami (pozycje śladów w `b008_rest.py` — tymczasowe), back, office, hotel, home, lab, keyart. Audyt: w pracowni drabina leży, kapcie nie widać (ciało zabrane, obrys), botki suche pod biurkiem; Tancerka w sali tyłem do sali; na kadrze cienia nie może być widać człowieka.
+**Media (zrobione 29.11.2026, audyt OK; Tancerka na zbliżeniu dorobiona jako ta sama figura co w sali — smukła postać w drapowanej sukni, wachlarz plis u podstawy):** dawna lista: portrety mal, ewe, nat, kuba, kal, gru; plansza dowodów: e12 Tancerka (tyłem, dwa ślady podstawy, UV), e15 ślad buta z pękniętą podkową, e24 buty, e25 kapelusz + paragon, e19 zdjęcie ślubne (tabliczka nieczytelna — datę podaje tekst), e11 obraz; kadr cienia x6; miejsca studio i hall z oględzinami (pozycje śladów w `b008_rest.py` — tymczasowe), back, office, hotel, home, lab, keyart. Audyt: w pracowni drabina leży, kapcie nie widać (ciało zabrane, obrys), botki suche pod biurkiem; Tancerka w sali tyłem do sali; na kadrze cienia nie może być widać człowieka.
 
 ## 4. Sprawy 001–005
 Rozwiązania w `cases/00N.json` (pole `solution`, zakończenia w `endings`). 001–004 bez wątku VESPER poza drobnymi wzmiankami opisanymi w §1 (003, 004).
